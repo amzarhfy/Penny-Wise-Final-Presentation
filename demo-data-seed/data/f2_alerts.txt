@@ -1,0 +1,4 @@
+#FORMAT=budgetplanner-txt
+#SCHEMA_VERSION=1
+#ENTITY=budget_alert
+#FIELDS=id|budgetPeriodId|categoryId|thresholdPercent|triggeredAt|status|message

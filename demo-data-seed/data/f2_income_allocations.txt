@@ -1,0 +1,4 @@
+#FORMAT=budgetplanner-txt
+#SCHEMA_VERSION=1
+#ENTITY=income_allocation
+#FIELDS=id|budgetPeriodId|categoryId|allocationType|rateOrAmount|target|actual|createdAt|updatedAt

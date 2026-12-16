@@ -1,0 +1,8 @@
+# Local working files and rebuild dependencies
+_work/
+_tools/node_modules/
+
+# Runtime data and lock/state markers
+/demo-data-seed/logs/
+*.lock
+*.installation-state
