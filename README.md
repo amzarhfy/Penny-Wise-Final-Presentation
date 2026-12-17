@@ -38,7 +38,7 @@ Slide order: 1 Title · 2 Problem · 3 Solution · 4 Classes & inheritance · 5 
 3. **The new live lines** are short and untested in a full run. Time one rehearsal: the demo slot is 1:13.
 4. **SDG 4 and SDG 12** (slide 8) come from the team's pitch-video script, not the report. Confirm these are the SDGs the team registered.
 5. **Team name spelling:** the report says "Group: ERROR" and the pitch says "Team ERROR". Confirm this matches the hackathon registration.
-6. **Event wording on slide 1** ("WIX1002 · FOP Hackathon 2026 · Final round") and the faculty line. Adjust if the organisers use a different name.
+6. **Event banner on slide 1:** the official WIX1002 FOP Hackathon UM banner (`_tools/assets/wix1002-fop-hackathon-banner.png`). It is only 718×409 px, so it is kept small; ask the organisers for a higher-resolution copy if you want it bigger.
 7. **Roles and speaking order:** the split follows the roles you gave and gives each member about 1:00–1:10 of speaking. Nizar drives the live demo. Agree it as a team.
 8. **Venue setup:** projector, clicker, whether you may use your own laptop (the live demo needs it), and whether Wi-Fi is available (the AI step needs it).
 9. **`[DEMO LAPTOP — CONFIRM]`**: whose laptop runs the demo. It needs JDK 25 and one earlier run of `mvnw.cmd javafx:run` so Maven dependencies are cached (Runbook 1c).

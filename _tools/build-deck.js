@@ -7,6 +7,7 @@ const content = require('./content');
 const ROOT = path.resolve(__dirname, '..');
 const SHOT = f => path.join(ROOT, 'screenshots', f);
 const LOGO = path.join(__dirname, 'assets', 'logo-blue.png');
+const BANNER = path.join(__dirname, 'assets', 'wix1002-fop-hackathon-banner.png'); // official event banner, 718x409
 const OUT = process.env.DECK_OUT || path.join(ROOT, 'SSBT_Final_Presentation.pptx'); // DECK_OUT: staging path while the deck is open in PowerPoint
 const ALT = {
   '01-overview.png': 'Penny Wise Overview screen with demo data: balance RM 1,311.50, 27% of budget used',
@@ -110,14 +111,17 @@ pres.addSection({ title: 'Introduction' });
 {
   const s = slideOf('DARK', 1, 'Introduction');
   s.addImage({ path: LOGO, x: 0.7, y: 0.6, w: 1.25, h: 1.3, altText: 'Penny Wise logo' });
-  txt(s, 'Penny Wise', { x: 2.2, y: 0.62, w: 9, h: 0.95, fontSize: 54, bold: true, color: C.background1 });
-  txt(s, 'Smart Student Budget Tracker — track it, plan it, improve it', { x: 2.2, y: 1.55, w: 10, h: 0.45, fontSize: 20, color: 'C9D3FF' });
-  const chips = ['Team ERROR', 'Track 8 · Fintech & Personal Finance', 'WIX1002 · FOP Hackathon 2026 · Final round'];
+  // Kept at ~3 in tall: the banner is only 718x409 px and blurs if stretched.
+  const bh = 3.0, bw = bh * 718 / 409;
+  s.addImage({ path: BANNER, x: 12.63 - bw, y: 0.45, w: bw, h: bh, altText: 'WIX1002 FOP Hackathon UM, Sem 1 2026/2027. Faculty of Computer Science and Information Technology, Universiti Malaya. In partnership with YTL AI Labs and rednote.' });
+  txt(s, 'Penny Wise', { x: 2.2, y: 0.62, w: 4.9, h: 0.95, fontSize: 54, bold: true, color: C.background1 });
+  txt(s, 'Smart Student Budget Tracker — track it, plan it, improve it', { x: 0.7, y: 2.0, w: 6.4, h: 0.75, fontSize: 18, color: 'C9D3FF' });
+  const chips = ['Team ERROR', 'Track 8 · Fintech & Personal Finance'];
   let cx = 0.7;
   chips.forEach((c, i) => {
-    const w = [1.9, 4.2, 5.0][i];
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx, y: 2.45, w, h: 0.5, rectRadius: 0.25, fill: { color: i === 0 ? HEX.accent1 : '2A3360' }, line: { color: i === 0 ? HEX.accent1 : '3C4778' } });
-    txt(s, c, { x: cx, y: 2.45, w, h: 0.5, align: 'center', valign: 'middle', fontSize: 15, bold: i === 0, color: C.background1 });
+    const w = [1.75, 4.1][i];
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx, y: 2.85, w, h: 0.5, rectRadius: 0.25, fill: { color: i === 0 ? HEX.accent1 : '2A3360' }, line: { color: i === 0 ? HEX.accent1 : '3C4778' } });
+    txt(s, c, { x: cx, y: 2.85, w, h: 0.5, align: 'center', valign: 'middle', fontSize: 15, bold: i === 0, color: C.background1 });
     cx += w + 0.25;
   });
   const team = [
