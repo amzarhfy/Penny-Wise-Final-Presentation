@@ -130,7 +130,7 @@ Every fact below was checked against the latest merged code (`mkhaifit08-eng/pen
 "Now the budget. If I type a negative limit, it's rejected with a clear message and nothing is saved. With two hundred for food, it already counts the bubble tea automatically."
 
 **Nizar** · 30s
-> 🎬 *DEMO CUE:* Advisor → Check → click the question box → Ctrl+V → Ask, then wait without clicking. No reply after about 10 s of waiting: carry on.
+> 🎬 *DEMO CUE:* Advisor → Check → click the question box → Ctrl+V ("How can I cut my food spending to save more of my allowance?") → Ask, then wait without clicking. No reply after about 10 s of waiting: carry on.
 
 "Java calculates the health score from these records, not the AI. Now we ask the Advisor; the question goes to the ILMU AI service. Its reply is advice only and never changes our records. If the AI is down, the app says so and everything else still works."
 
@@ -152,5 +152,5 @@ Stay on slide 11 for Q&A. Use `Q_and_A_Prep.md`: the named owner answers first, 
 
 - Rehearse the whole thing at least twice on the demo laptop, with a stopwatch, the real AI key and internet. After each run, reset to zero (`Demo_Runbook.md` steps 1a–1c) so the setup screen appears again.
 - The demo lines have no numbers to remember. Read any number off the screen: they depend on the data and the date.
-- Paste the prepared Advisor question from `Demo_Runbook.md`. Do **not** use the app's starter chip "How do I start saving for a laptop?": in testing it was asked for more detail instead of being answered.
+- Copy the Advisor question to the clipboard before the session, and paste it in the demo: `How can I cut my food spending to save more of my allowance?`. Do **not** use the app's starter chip "How do I start saving for a laptop?": in testing it was asked for more detail instead of being answered.
 - Never show `config.txt`, the real `%LOCALAPPDATA%\PennyWise` data, or any other window during the demo.

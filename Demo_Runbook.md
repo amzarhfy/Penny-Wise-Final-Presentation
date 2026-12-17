@@ -52,7 +52,8 @@ $env:SSBT_HOME = "$env:USERPROFILE\PennyWise-demo"; .\mvnw.cmd -q javafx:run
 - Turn on Windows **Do not disturb**, and quit WhatsApp, WeChat, ChatGPT and similar apps. Hide the taskbar if you can.
 - Keep the PowerShell window minimized, not closed: closing it closes the app.
 - Copy the Advisor question to the clipboard, so Nizar can paste it with Ctrl+V:
-  `How can I cut my food spending to save money for my laptop goal?`
+  `How can I cut my food spending to save more of my allowance?`
+  It matches the demo (allowance in, food spending out). The demo has no savings goal, so don't mention one.
 
 **1e. Rehearse** the whole presentation at least twice with the key and internet on, with a stopwatch. Afterwards redo **1a–1c** (the key file goes with the folder, so 1b too) so the setup screen appears again.
 
@@ -73,7 +74,7 @@ The exact lines are in `Presenter_Script_4_Members.md` and the slide 10 notes.
 **Notes:**
 - Type amounts without "RM". On the Budget page the buttons say **"Create December 2026 budget"** and **"Add your first category"** only while the budget is empty, which it is in this demo.
 - The Ask request runs on the app's UI thread, so **the window freezes until the reply arrives** (timeouts: 10 s to connect, 30 s to read). That is normal. Don't click.
-- Use **only** the prepared question; it passed the scope check on empty data. The starter chips are not safe: on 17 Dec *"How can I spend less on food?"* came back as *"…needs a bit more detail…"*, and so did *"How do I start saving for a laptop?"* earlier. Questions about stocks or crypto, or asking the AI to change records, are rejected on purpose.
+- Use **only** the prepared question; it passed the scope check on empty data on 17 Dec. The starter chips are not safe: on 17 Dec *"How can I spend less on food?"* came back as *"…needs a bit more detail…"*, and so did *"How do I start saving for a laptop?"* earlier. Questions about stocks or crypto, or asking the AI to change records, are rejected on purpose.
 - No close-and-reopen live: the app takes about 20 s to start. Nizar says the data is saved instead. (Restart was tested: the data reloads from the text files.)
 - The answer is shown as plain text, so Markdown symbols like `##` and `**` appear. Its money examples may be in dollars: the AI does not see our records or our currency (see Q&A Q18 and Q26).
 

@@ -69,7 +69,7 @@ out.push('## Rehearsal notes');
 out.push('');
 out.push('- Rehearse the whole thing at least twice on the demo laptop, with a stopwatch, the real AI key and internet. After each run, reset to zero (`Demo_Runbook.md` steps 1a–1c) so the setup screen appears again.');
 out.push('- The demo lines have no numbers to remember. Read any number off the screen: they depend on the data and the date.');
-out.push('- Paste the prepared Advisor question from `Demo_Runbook.md`. Do **not** use the app\'s starter chip "How do I start saving for a laptop?": in testing it was asked for more detail instead of being answered.');
+out.push('- Copy the Advisor question to the clipboard before the session, and paste it in the demo: `How can I cut my food spending to save more of my allowance?`. Do **not** use the app\'s starter chip "How do I start saving for a laptop?": in testing it was asked for more detail instead of being answered.');
 out.push('- Never show `config.txt`, the real `%LOCALAPPDATA%\\PennyWise` data, or any other window during the demo.');
 out.push('');
 fs.writeFileSync(path.join(__dirname, '..', 'Presenter_Script_4_Members.md'), out.join('\n'));

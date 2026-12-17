@@ -58,7 +58,7 @@ module.exports = [
       say: "My allowance comes in, six hundred. Then I buy a bubble tea, eight fifty. Each one is checked, saved to a text file, and the balance updates.", },
     { speaker: 'Nizar', secs: 25, cue: 'Budget → Create December 2026 budget → Add your first category → Food, -50 → Add category → error → OK. Add your first category → Food, 200 → Add category.',
       say: "Now the budget. If I type a negative limit, it's rejected with a clear message and nothing is saved. With two hundred for food, it already counts the bubble tea automatically.", },
-    { speaker: 'Nizar', secs: 30, cue: 'Advisor → Check → click the question box → Ctrl+V → Ask, then wait without clicking. No reply after about 10 s of waiting: carry on.',
+    { speaker: 'Nizar', secs: 30, cue: 'Advisor → Check → click the question box → Ctrl+V ("How can I cut my food spending to save more of my allowance?") → Ask, then wait without clicking. No reply after about 10 s of waiting: carry on.',
       say: "Java calculates the health score from these records, not the AI. Now we ask the Advisor; the question goes to the ILMU AI service. Its reply is advice only and never changes our records. If the AI is down, the app says so and everything else still works.", },
     { speaker: 'Nizar', secs: 5, cue: 'Alt+Tab back to the slide show and click to slide 11.',
       say: "It's all saved in text files for next time." },
