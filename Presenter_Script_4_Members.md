@@ -1,38 +1,48 @@
 # Penny Wise — Presenter Script (4 members)
 
-Final round · Friday 18 December 2026 · **presentation + demo ≤ 5:00**, then 5:00 judges' Q&A (not counted here). The demo is a **recorded video** (slide 4, 1:34, silent and captioned) that the team narrates live. If the judges ask for a live demo, we run the app **after** the slides (see `Demo_Runbook.md` part B).
+Final round · Friday 18 December 2026 · **presentation + demo ≤ 5:00**, then 5:00 judges' Q&A (not counted here).
 
-**Planned total: 4:38** (0:22 spare). Spoken words alone take about 4:15 at a slow 125 words per minute; the rest of each slot is for handoffs and breathing room. The demo lines are locked to the video and fit it even at 125 words per minute.
+**Order: all the slides first, then the demo, then Thank you.** The demo has two options. **Decide on the day** and hide the other demo slide:
+
+| Option | Slide | Planned total | Spare |
+|---|---|---|---|
+| **A · Recorded video** (1:34, silent, captioned; the team narrates over it) | 9 | **4:36** | 0:24 |
+| **B · Live demo** (Nizar runs the real app; same steps and speakers) | 10 | **4:49** | 0:11 |
+
+To choose: in PowerPoint, right-click the demo slide you **won't** use (9 or 10) in the thumbnails → **Hide Slide**. The deck ships in option A (slide 10 hidden). See `Demo_Runbook.md`.
+
+The live option has less spare time, and the AI reply can be slow. If the AI hasn't answered after about 15 s of waiting, carry on (cue in Part B).
 
 Every fact below was checked against the latest merged code (`mkhaifit08-eng/penny-wise`, `main` @ `5094e96`). Do not add claims on the day without checking them.
 
 ## Who does what
 
-| Member | Speaks on | Speaking time | Code point they own |
+| Member | Speaks on | Speaking time (video / live) | Code point they own |
 |---|---|---|---|
-| **Khairul** | Opening, problem, demo step 4 (Advisor), closing line | 1:17 | Health score is calculated in Java by Feature 3 (`AdvisoryFacade` → `FinancialAssessmentEngine`); the AI only explains |
-| **Nizar** | Solution, demo video intro/outro, classes & inheritance. **Holds the clicker and starts the video**; drives the laptop if a live demo is requested | 1:15 | Three layers; `Category` (abstract) → `StandardCategory` / `CustomCategory` overriding `isActive()` |
-| **Fawwaz** | Demo step 3 (Budget), exceptions, real-world value | 1:03 | `BudgetPlannerException` + 9 subclasses; `ValidationException` in `BudgetPlannerService` |
-| **Amzar** | Demo step 2 (transaction), arrays & file I/O, AI feature | 1:03 | `TransactionStore` array + counter; `TransactionFileStore` temp file + `ATOMIC_MOVE`; `AIHelper` + `AIServiceException` |
+| **Khairul** | Opening, problem, demo step 3 (health check + Advisor), closing line | 1:13 / 1:22 | Health score is calculated in Java by Feature 3 (`AdvisoryFacade` → `FinancialAssessmentEngine`); the AI only explains |
+| **Nizar** | Solution, classes & inheritance, demo intro/outro. **Holds the clicker**; starts the video, or drives the laptop in the live option | 1:13 / 1:11 | Three layers; `Category` (abstract) → `StandardCategory` / `CustomCategory` overriding `isActive()` |
+| **Fawwaz** | Exceptions, real-world value, demo step 2 (Budget) | 1:07 / 1:09 | `BudgetPlannerException` + 9 subclasses; `ValidationException` in `BudgetPlannerService` |
+| **Amzar** | Arrays & file I/O, AI feature, demo step 1 (transaction) | 1:03 / 1:07 | `TransactionStore` array + counter; `TransactionFileStore` temp file + `ATOMIC_MOVE`; `AIHelper` + `AIServiceException` |
 
-**Demo roles:** Nizar starts the video; the feature owner of each step speaks over it. **Start speaking when your numbered caption appears** at the bottom of the video (1 · Amzar, 2 · Fawwaz, 3 · Khairul, 4 · Nizar). The video does not wait: if you fall behind, drop your last sentence, never the handoff. For a live demo after the slides, Nizar drives and the same people speak.
+**Demo roles (both options):** the feature owner of each step speaks. **Video:** start speaking when your numbered caption appears (1 · Amzar, 2 · Fawwaz, 3 · Khairul, 4 · Nizar). The video does not wait: if you fall behind, drop your last sentence, never the handoff. **Live:** Nizar clicks while you speak; speak to the judges, not the screen.
 
 ## Timing at a glance
 
-| Slide | Section | Speaker(s) | Budget | Clock at end |
+| Slide | Section | Speaker(s) | Budget | Clock at end (video / live) |
 |---|---|---|---|---|
 | 1 | Title: team, track, members | Khairul | 0:15 | 0:15 |
 | 2 | The problem | Khairul | 0:20 | 0:35 |
-| 3 | Our solution | Nizar | 0:24 | 0:59 |
-| 4 | Demo video | Nizar, Amzar, Fawwaz, Khairul | 1:34 | 2:33 |
-| 5 | Java: classes and inheritance | Nizar | 0:30 | 3:03 |
-| 6 | Java: exceptions | Fawwaz | 0:20 | 3:23 |
-| 7 | Java: arrays and file I/O | Amzar | 0:22 | 3:45 |
-| 8 | The AI feature | Amzar | 0:27 | 4:12 |
-| 9 | Real-world value | Fawwaz, Khairul | 0:26 | 4:38 |
-| 10 | Thank you / Questions | — | (Q&A, not timed here) | 4:38 |
+| 3 | Our solution | Nizar | 0:22 | 0:57 |
+| 4 | Java: classes and inheritance | Nizar | 0:30 | 1:27 |
+| 5 | Java: exceptions | Fawwaz | 0:22 | 1:49 |
+| 6 | Java: arrays and file I/O | Amzar | 0:22 | 2:11 |
+| 7 | The AI feature | Amzar | 0:27 | 2:38 |
+| 8 | Real-world value | Fawwaz | 0:19 | 2:57 |
+| 9 | Demo · option A: video | Nizar, Amzar, Fawwaz, Khairul | 1:34 | 4:31 / — |
+| 10 | Demo · option B: live | Nizar, Amzar, Fawwaz, Khairul | 1:47 | — / 4:44 |
+| 11 | Thank you | Khairul | 0:05 | 4:36 / 4:49 |
 
-**Time checks:** leave slide 3 by **0:59**; the video ends and slide 5 starts at **2:33**; reach slide 9 by **4:12**. If you are behind when the video ends, Nizar shortens slide 5 to the inheritance sentence only.
+**Time checks:** leave slide 3 by **0:57**; reach slide 8 by **2:38**; the demo starts at **2:57**. If you are more than 10 s behind at the demo, Nizar skips the outro line and goes straight to Thank you.
 
 ## Script
 
@@ -52,17 +62,64 @@ Every fact below was checked against the latest merged code (`mkhaifit08-eng/pen
 
 ➡️ *Handoff to Nizar.*
 
-### Slide 3 · Our solution — 0:24 (0:35 → 0:59)
+### Slide 3 · Our solution — 0:22 (0:35 → 0:57)
 
-**Nizar** · 24s
+**Nizar** · 22s
 > 🎬 *Cue:* Slide 3. Nizar holds the clicker. On the last sentence, go to slide 4.
 
-"Penny Wise is one JavaFX desktop app with three features. The Financial Tracker records every ringgit. The Budget Planner sets monthly limits and tracks them. And the Financial Advisor scores your financial health and gives AI guidance. Here it is in a demo video recorded from our real app."
+"Penny Wise is one JavaFX desktop app with three features. The Financial Tracker records every ringgit. The Budget Planner sets monthly limits and tracks them. And the Financial Advisor scores your financial health and gives AI guidance. First, how we built it; then we'll show it running."
 
-### Slide 4 · Demo video — 1:34 (0:59 → 2:33)
+### Slide 4 · Java: classes and inheritance — 0:30 (0:57 → 1:27)
+
+**Nizar** · 30s
+> 🎬 *Cue:* Slide 4.
+
+"Under the hood there are three layers. The JavaFX screens only collect input and show results. Java service classes, like TransactionService and BudgetPlannerService, do every calculation and validation. Text files store the data. For inheritance, Category is an abstract class. StandardCategory and CustomCategory extend it and each override isActive, so one Category array holds both kinds."
+
+➡️ *Handoff to Fawwaz.*
+
+### Slide 5 · Java: exceptions — 0:22 (1:27 → 1:49)
+
+**Fawwaz** · 22s
+> 🎬 *Cue:* Slide 5.
+
+"For exceptions, Feature 2 has its own family: BudgetPlannerException with nine subclasses, such as ValidationException. Type a negative budget limit, and the screen catches the bad number first. If bad data gets further, the service throws ValidationException, so it is checked twice. You'll see it in our demo."
+
+➡️ *Handoff to Amzar.*
+
+### Slide 6 · Java: arrays and file I/O — 0:22 (1:49 → 2:11)
+
+**Amzar** · 22s
+> 🎬 *Cue:* Slide 6.
+
+"The course bans ArrayList for storage, so TransactionStore uses a plain Transaction array with a separate counter, and doubles it when it is full. Saving writes a temporary file, then moves it over the real one, so a crash can't leave a half-written file."
+
+### Slide 7 · The AI feature — 0:27 (2:11 → 2:38)
+
+**Amzar** · 27s
+> 🎬 *Cue:* Slide 7.
+
+"Our AI feature is the Advisor chat. First, a Java classifier blocks off-topic or unsafe questions. Then my AIHelper class sends the prompt to the ILMU AI service with timeouts, and logs the reply before showing it. If anything fails, it throws AIServiceException and the app shows a fallback. The AI advises; Java owns the numbers."
+
+➡️ *Handoff to Fawwaz.*
+
+### Slide 8 · Real-world value — 0:19 (2:38 → 2:57)
+
+**Fawwaz** · 19s
+> 🎬 *Cue:* Slide 8.
+
+"Why it matters: students get one place to track, plan and improve their money, with data kept on their own computer. It supports SDG 4 and SDG 12, and all 1,128 automated tests pass. Now let's see it running. Nizar?"
+
+➡️ *Handoff to Nizar.*
+
+---
+
+**DEMO: play ONE of the two options below (A or B), then go to slide 11.**
+
+### Slide 9 · Demo · option A: video — 1:34 (2:57 → 4:31)
 
 **Nizar** · 12s · video 0:00–0:12
-> 🎬 *DEMO CUE:* Slide 4: the video starts by itself (if it does not, click it once). Opening card, then the Overview.
+> 🎬 *DEMO CUE:* Slide 9: the video starts by itself (if it does not, click it once). Opening card, then the Overview.
 
 "This is our demo, recorded from the real app. First, the Overview: balance, money in and out, and budget used. Amzar?"
 
@@ -90,67 +147,61 @@ Every fact below was checked against the latest merged code (`mkhaifit08-eng/pen
 ➡️ *Handoff to Nizar.*
 
 **Nizar** · 9s · video 1:25–1:34
-> 🎬 *DEMO CUE:* Caption "4 · App closed and reopened": Bubble tea is still in the list. When the video ends, click to slide 5.
+> 🎬 *DEMO CUE:* Caption "4 · App closed and reopened": Bubble tea is still in the list. When the video ends, click to slide 11.
 
 "Finally we close and reopen the app. The bubble tea is still there, loaded from the text files."
 
-### Slide 5 · Java: classes and inheritance — 0:30 (2:33 → 3:03)
+### Slide 10 · Demo · option B: live — 1:47 (2:57 → 4:44)
 
-**Nizar** · 30s
-> 🎬 *Cue:* Slide 5.
+**Nizar** · 10s
+> 🎬 *DEMO CUE:* Slide 10 on screen. Nizar Alt+Tabs to Penny Wise (already open on the Overview, demo data).
 
-"Under the hood there are three layers. The JavaFX screens only collect input and show results. Java service classes, like TransactionService and BudgetPlannerService, do every calculation and validation. Text files store the data. For inheritance, Category is an abstract class. StandardCategory and CustomCategory extend it and each override isActive, so one Category array holds both kinds."
-
-➡️ *Handoff to Fawwaz.*
-
-### Slide 6 · Java: exceptions — 0:20 (3:03 → 3:23)
-
-**Fawwaz** · 20s
-> 🎬 *Cue:* Slide 6.
-
-"For exceptions, Feature 2 has its own family: BudgetPlannerException with nine subclasses, such as ValidationException. In the demo, the screen caught the bad number first. If bad data gets further, the service throws ValidationException, so it is checked twice."
+"This is the real app, running live on made-up data. The Overview shows the balance, money in and out, and budget used. Amzar?"
 
 ➡️ *Handoff to Amzar.*
 
-### Slide 7 · Java: arrays and file I/O — 0:22 (3:23 → 3:45)
+**Amzar** · 18s
+> 🎬 *DEMO CUE:* Nizar: Add transaction → Money out → Bubble tea, 8.50, Food & Beverages → Add transaction. The balance drops by RM 8.50.
 
-**Amzar** · 22s
-> 🎬 *Cue:* Slide 7.
-
-"The course bans ArrayList for storage, so TransactionStore uses a plain Transaction array with a separate counter, and doubles it when it is full. Saving writes a temporary file, then moves it over the real one, so a crash can't leave a half-written file."
-
-### Slide 8 · The AI feature — 0:27 (3:45 → 4:12)
-
-**Amzar** · 27s
-> 🎬 *Cue:* Slide 8.
-
-"Our AI feature is the Advisor chat. First, a Java classifier blocks off-topic or unsafe questions. Then my AIHelper class sends the prompt to the ILMU AI service with timeouts, and logs the reply before showing it. If anything fails, it throws AIServiceException and the app shows a fallback. The AI advises; Java owns the numbers."
+"We record a bubble tea, eight ringgit fifty. TransactionService checks it and saves it to a text file, and the balance drops straight away. Fawwaz?"
 
 ➡️ *Handoff to Fawwaz.*
 
-### Slide 9 · Real-world value — 0:26 (4:12 → 4:38)
+**Fawwaz** · 28s
+> 🎬 *DEMO CUE:* Nizar: Budget → point at Food & drinks → pencil on Fun → type -50 → Save limit → error dialog → OK. Fun stays RM 30.00.
 
-**Fawwaz** · 17s
-> 🎬 *Cue:* Slide 9.
-
-"Why it matters: students get one place to track, plan and improve their money, with data kept on their own computer. It supports SDG 4 and SDG 12, and all 1,128 automated tests pass."
+"Nobody typed that spending in twice. The Budget Planner counts it from Amzar's transaction, so Food and drinks has gone up by eight fifty. Now a negative limit for Fun: it's rejected with a clear message, and the limit stays at thirty. Khairul?"
 
 ➡️ *Handoff to Khairul.*
 
-**Khairul** · 9s
-> 🎬 *Cue:* Move to slide 10 (Questions).
+**Khairul** · 42s
+> 🎬 *DEMO CUE:* Nizar: Advisor → Check → click the question box → Ctrl+V → Ask, then wait without clicking (the window freezes until the reply). No reply after about 15 s of waiting: carry on.
 
-"Thank you. We're happy to take your questions, and we can also run the app live for you."
+"One click on Check gives a health score out of a hundred. Java calculates it from our spending and budget, not the AI. Now we ask the Advisor how to cut food spending for a laptop. The question goes to the ILMU AI service, so it takes a few seconds. The reply is advice only: the AI never changes our records, and if it is unavailable, the app says so and everything else keeps working."
 
-### Slide 10 · Thank you / Questions
+➡️ *Handoff to Nizar.*
 
-Stay on slide 10 for Q&A. Use `Q_and_A_Prep.md`: the named owner answers first, others add one sentence at most. Backup stills are slides 11–16.
+**Nizar** · 9s
+> 🎬 *DEMO CUE:* Nizar Alt+Tabs back to the slide show and clicks to slide 11.
 
-**If the judges ask for a live demo:** say "Of course", and Nizar Alt+Tabs to Penny Wise, which is already open on the demo data. Repeat the four video steps with the same speakers and the same lines (`Demo_Runbook.md` part B). It does not count toward the 5 minutes, but keep it under 2 minutes so there is time for questions.
+"Everything we just entered is already saved in text files, so it is still there the next time the app opens."
+
+---
+
+### Slide 11 · Thank you — 0:05 (starts at 4:31 (video) / 4:44 (live))
+
+**Khairul** · 5s
+> 🎬 *Cue:* Slide 11 (Thank you / Questions).
+
+"Thank you. We're happy to take your questions."
+
+Stay on slide 11 for Q&A. Use `Q_and_A_Prep.md`: the named owner answers first, others add one sentence at most. Backup stills are slides 12–17.
+
+**If you played the video and the judges ask to see it live:** say "Of course", and Nizar Alt+Tabs to Penny Wise, already open on the demo data. Repeat the four steps with the same speakers (option B lines; `Demo_Runbook.md` part B). Q&A time, not the 5 minutes.
 
 ## Rehearsal notes
 
-- Rehearse at least twice **with the video playing**, so each speaker learns where their caption starts. Rehearse the live demo once too, with the real AI key.
-- In the video the numbers are fixed (RM 1,311.50 → RM 1,303.00, Food & drinks RM 61.00, score 92). In a live demo they depend on the data and the date, so read them off the screen.
-- Live demo only: the prepared Advisor question is in `Demo_Runbook.md`. Do **not** use the app's starter chip "How do I start saving for a laptop?": in testing it was asked for more detail instead of being answered.
+- Rehearse **both options** at least once each, with a stopwatch: the video (so each speaker learns where their caption starts) and the live demo with the real AI key. Then rehearse the one you pick again.
+- In the video the numbers are fixed (RM 1,311.50 → RM 1,303.00, Food & drinks RM 61.00, score 92). In the live demo they depend on the data and the date, so the live lines avoid fixed numbers. Read any number off the screen.
+- Live demo only: paste the prepared Advisor question from `Demo_Runbook.md`. Do **not** use the app's starter chip "How do I start saving for a laptop?": in testing it was asked for more detail instead of being answered.
 - Never show `config.txt`, the real `%LOCALAPPDATA%\PennyWise` data, or any other window during the demo.

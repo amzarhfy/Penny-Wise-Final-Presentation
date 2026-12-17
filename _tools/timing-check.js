@@ -1,18 +1,25 @@
-// Checks that each part's narration fits its time budget at a natural pace, and that the total stays under 5:00.
-const content = require('./content');
+// Checks that each part's narration fits its time budget at a natural pace, and that the total stays under 5:00
+// for BOTH demo options (video and live): a run = the shared slides plus one demo slide.
+const all = require('./content');
+const plan = mode => all.filter(s => !s.mode || s.mode === mode);
+const content = all;
 const words = s => s.split(/\s+/).filter(Boolean).length;
-let budget = 0, at140 = 0, at125 = 0, fail = 0;
+let at140 = 0, at125 = 0, fail = 0;
 for (const s of content) for (const p of s.parts) {
   const w = words(p.say), t140 = w / 140 * 60, t125 = w / 125 * 60;
-  budget += p.secs; at140 += t140; at125 += t125;
+  at140 += t140; at125 += t125;
   const ok = t140 <= p.secs;
   if (!ok) fail++;
-  console.log(`S${s.slide} ${p.speaker.padEnd(8)} ${String(w).padStart(3)}w  budget ${String(p.secs).padStart(3)}s  @140wpm ${t140.toFixed(1).padStart(5)}s  @125wpm ${t125.toFixed(1).padStart(5)}s ${ok ? '' : '<-- OVER'}`);
+  console.log(`S${s.slide}${s.mode ? s.mode[0] : ' '} ${p.speaker.padEnd(8)} ${String(w).padStart(3)}w  budget ${String(p.secs).padStart(3)}s  @140wpm ${t140.toFixed(1).padStart(5)}s  @125wpm ${t125.toFixed(1).padStart(5)}s ${ok ? '' : '<-- OVER'}`);
 }
 const fmt = x => `${Math.floor(x / 60)}:${String(Math.round(x % 60)).padStart(2, '0')}`;
-console.log(`TOTAL budget ${fmt(budget)} | speech @140wpm ${fmt(at140)} | @125wpm ${fmt(at125)}`);
-const per = {}; for (const s of content) for (const p of s.parts) per[p.speaker] = (per[p.speaker] || 0) + p.secs;
-console.log('Per speaker (budget):', Object.entries(per).map(([k, v]) => `${k} ${fmt(v)}`).join(', '));
+const totals = {};
+for (const mode of ['video', 'live']) {
+  const parts = plan(mode).flatMap(s => s.parts);
+  const budget = totals[mode] = parts.reduce((a, p) => a + p.secs, 0);
+  const per = {}; for (const p of parts) per[p.speaker] = (per[p.speaker] || 0) + p.secs;
+  console.log(`TOTAL ${mode.padEnd(5)} budget ${fmt(budget)} | speech @125wpm ${fmt(parts.reduce((a, p) => a + words(p.say), 0) / 125 * 60)} | per speaker: ${Object.entries(per).map(([k, v]) => `${k} ${fmt(v)}`).join(', ')}`);
+}
 // Demo video parts: the video does not wait, so each line must fit its video segment even at a slow 125 wpm,
 // and the segments must match the cut video (demo-video-segments.json, written by make-demo-video.js).
 const segs = require('./demo-video-segments.json');
@@ -30,7 +37,8 @@ vparts.forEach((p, i) => {
   console.log(`VIDEO ${fmt(p.video[0])}-${fmt(p.video[1])} ${p.speaker.padEnd(8)} speech @125wpm ${t125.toFixed(1)}s ${bad.join('; ')}`);
 });
 console.log(`Demo video ${fmt(end)} (cut video: ${fmt(segs.reduce((a, s) => a + s.secs, 0))})`);
-console.assert(budget <= 300, 'total budget over 5:00');
+const over = Object.values(totals).some(t => t > 300);
+console.assert(!over, 'a demo option goes over 5:00');
 console.assert(fail === 0, `${fail} part(s) over budget at 140 wpm`);
 console.assert(vfail === 0, `${vfail} demo video part(s) out of sync`);
-if (budget > 300 || fail || vfail) process.exitCode = 1;
+if (over || fail || vfail) process.exitCode = 1;

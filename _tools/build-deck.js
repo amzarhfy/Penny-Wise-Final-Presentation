@@ -98,9 +98,9 @@ function notesFor(n) {
   }
   return lines.join('\n');
 }
-function slideOf(master, n, section) {
+function slideOf(master, n, section, extra) {
   const s = pres.addSlide({ masterName: master, sectionTitle: section });
-  const notes = notesFor(n);
+  const notes = [extra, notesFor(n)].filter(Boolean).join('\n\n');
   if (notes) s.addNotes(notes);
   return s;
 }
@@ -180,21 +180,10 @@ pres.addSection({ title: 'Introduction' });
     { x: 0.95, y: 6.05, w: 11.5, h: 0.65, valign: 'middle', fontSize: 15, color: C.text2, bold: true });
 }
 
-// 4 · Demo video (recorded from the real app; a live demo is offered after the slides)
-pres.addSection({ title: 'Demo video' });
-{
-  const s = slideOf('DARK', 4, 'Demo video');
-  s.addText('Demo video', { placeholder: 'title' });
-  txt(s, 'Recorded from the real app · 1:34 · live demo on request after the slides', { x: 4.1, y: 0.66, w: 8.5, h: 0.4, fontSize: 15, color: '9AA6D6', align: 'right' });
-  const vw = 10.6, vh = vw * 9 / 16, vx = (13.333 - vw) / 2, vy = 1.35;
-  s.addShape(pres.shapes.RECTANGLE, { x: vx - 0.03, y: vy - 0.03, w: vw + 0.06, h: vh + 0.06, fill: { color: '2A3360' }, line: { color: '3C4778', width: 0.75 } });
-  s.addMedia({ type: 'video', path: VIDEO, cover: POSTER, x: vx, y: vy, w: vw, h: vh, objectName: 'Demo video' });
-}
-
-// 5 · Classes & inheritance
+// 4 · Classes & inheritance
 pres.addSection({ title: 'How we used Java' });
 {
-  const s = slideOf('LIGHT', 5, 'How we used Java');
+  const s = slideOf('LIGHT', 4, 'How we used Java');
   s.addText('Java: classes and inheritance', { placeholder: 'title' });
   // layers
   txt(s, 'Three layers', { x: 0.7, y: 1.4, w: 5.5, h: 0.4, fontSize: 18, bold: true, color: C.accent6 });
@@ -233,9 +222,9 @@ pres.addSection({ title: 'How we used Java' });
     { x: 7.2, y: 5.9, w: 5.1, h: 0.6, fontSize: 12, color: C.accent6, italic: true });
 }
 
-// 6 · Exceptions
+// 5 · Exceptions
 {
-  const s = slideOf('LIGHT', 6, 'How we used Java');
+  const s = slideOf('LIGHT', 5, 'How we used Java');
   s.addText('Java: exceptions', { placeholder: 'title' });
   card(s, 0.7, 1.45, 5.9, 5.2);
   txt(s, 'Custom exception family (Feature 2)', { x: 1.0, y: 1.65, w: 5.4, h: 0.4, fontSize: 18, bold: true, color: C.accent6 });
@@ -253,7 +242,7 @@ pres.addSection({ title: 'How we used Java' });
   txt(s, '+ 7 more: CategoryNotFound, BudgetPeriodClosed, CorruptedDataFile, …', { x: 1.0, y: 5.25, w: 5.4, h: 0.5, fontSize: 13, color: C.accent6, italic: true });
   txt(s, 'AI: AIServiceException → AILoggingException (checked)', { x: 1.0, y: 5.8, w: 5.4, h: 0.5, fontSize: 13, color: C.accent6, italic: true });
   // flow
-  txt(s, 'What happened in the demo', { x: 7.1, y: 1.45, w: 5.5, h: 0.4, fontSize: 18, bold: true, color: C.accent6 });
+  txt(s, 'A bad limit, step by step (you see it in the demo)', { x: 7.1, y: 1.45, w: 5.5, h: 0.4, fontSize: 18, bold: true, color: C.accent6 });
   const flow = [
     ['1', 'You type −50 as a budget limit', HEX.accent6],
     ['2', 'Fx.parseAmount throws NumberFormatException', HEX.accent3],
@@ -268,9 +257,9 @@ pres.addSection({ title: 'How we used Java' });
   });
 }
 
-// 7 · Arrays & file I/O
+// 6 · Arrays & file I/O
 {
-  const s = slideOf('LIGHT', 7, 'How we used Java');
+  const s = slideOf('LIGHT', 6, 'How we used Java');
   s.addText('Java: arrays and file I/O', { placeholder: 'title' });
   txt(s, 'Plain array + separate counter (no ArrayList)', { x: 0.7, y: 1.4, w: 6.2, h: 0.4, fontSize: 18, bold: true, color: C.accent6 });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.7, y: 1.95, w: 6.3, h: 3.75, rectRadius: 0.1, fill: { color: '1B2240' }, line: { color: '1B2240' } });
@@ -306,9 +295,9 @@ pres.addSection({ title: 'How we used Java' });
   txt(s, 'A crash mid-save cannot leave a half-written file.', { x: 7.6, y: 6.3, w: 5.0, h: 0.4, fontSize: 13, color: C.accent6, italic: true });
 }
 
-// 8 · AI feature
+// 7 · AI feature
 {
-  const s = slideOf('LIGHT', 8, 'How we used Java');
+  const s = slideOf('LIGHT', 7, 'How we used Java');
   s.addText('The AI feature: an advisor, not an accountant', { placeholder: 'title' });
   const nodes = [
     ['Your question', 'typed in the Advisor chat', HEX.accent6],
@@ -337,10 +326,10 @@ pres.addSection({ title: 'How we used Java' });
     { x: 8.0, y: 5.0, w: 4.4, h: 1.6, fontSize: 14 });
 }
 
-// 9 · Real-world value
-pres.addSection({ title: 'Value and close' });
+// 8 · Real-world value
+pres.addSection({ title: 'Value' });
 {
-  const s = slideOf('LIGHT', 9, 'Value and close');
+  const s = slideOf('LIGHT', 8, 'Value');
   s.addText('Why it matters', { placeholder: 'title' });
   const rows = [
     ['One place for student money', 'Track spending, plan a budget and check financial health in one app.', HEX.accent1],
@@ -364,18 +353,49 @@ pres.addSection({ title: 'Value and close' });
     { x: 8.25, y: 4.8, w: 4.2, h: 1.4, fontSize: 15, paraSpaceAfter: 8 });
 }
 
-// 10 · Questions
+// 9 / 10 · Demo, after the slides. Two options, chosen on the day: the unused slide is hidden
+// (set-demo-mode.ps1 -Mode video|live, or right-click → Hide Slide in PowerPoint).
+pres.addSection({ title: 'Demo (one option is hidden)' });
 {
-  const s = slideOf('DARK', 10, 'Value and close');
+  const s = slideOf('DARK', 9, 'Demo (one option is hidden)', 'DEMO OPTION A: RECORDED VIDEO. Hide this slide if you run the live demo (slide 10) instead.');
+  s.addText('Demo', { placeholder: 'title' });
+  txt(s, 'Recorded from the real app · 1:34 · made-up demo data', { x: 4.1, y: 0.66, w: 8.5, h: 0.4, fontSize: 15, color: '9AA6D6', align: 'right' });
+  const vw = 10.6, vh = vw * 9 / 16, vx = (13.333 - vw) / 2, vy = 1.35;
+  s.addShape(pres.shapes.RECTANGLE, { x: vx - 0.03, y: vy - 0.03, w: vw + 0.06, h: vh + 0.06, fill: { color: '2A3360' }, line: { color: '3C4778', width: 0.75 } });
+  s.addMedia({ type: 'video', path: VIDEO, cover: POSTER, x: vx, y: vy, w: vw, h: vh, objectName: 'Demo video' });
+}
+{
+  const s = slideOf('DARK', 10, 'Demo (one option is hidden)', 'DEMO OPTION B: LIVE. Hide this slide if you play the recorded video (slide 9) instead. Setup: Demo_Runbook.md part B. Nizar drives; same speakers and steps as the video.');
+  s.addText('Live demo', { placeholder: 'title' });
+  txt(s, 'The real app, running now · made-up demo data', { x: 4.1, y: 0.66, w: 8.5, h: 0.4, fontSize: 15, color: '9AA6D6', align: 'right' });
+  const steps = [
+    ['1', 'Add a spending', 'Bubble tea, RM 8.50: saved to a text file, balance updates', 'Amzar', HEX.accent3],
+    ['2', 'Budget counts it', 'Food & drinks goes up; a negative limit is rejected', 'Fawwaz', HEX.accent2],
+    ['3', 'Health check + AI', 'Score calculated in Java; the AI Advisor gives advice only', 'Khairul', HEX.accent1],
+    ['4', 'Saved for next time', 'Everything is in local .txt files', 'Nizar', HEX.accent5],
+  ];
+  steps.forEach(([n, h, d, who, col], k) => {
+    const x = 0.7 + k * 3.03, y = 1.75;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 2.8, h: 4.2, rectRadius: 0.12, fill: { color: '252D55' }, line: { color: '3C4778', width: 0.75 } });
+    badge(s, x + 0.3, y + 0.35, 0.75, n, col, 22);
+    txt(s, h, { x: x + 0.3, y: y + 1.35, w: 2.3, h: 0.9, fontSize: 22, bold: true, color: C.background1 });
+    txt(s, d, { x: x + 0.3, y: y + 2.3, w: 2.3, h: 1.2, fontSize: 14, color: 'C9D3FF' });
+    txt(s, who, { x: x + 0.3, y: y + 3.6, w: 2.3, h: 0.35, fontSize: 13, color: '9AA6D6', italic: true });
+  });
+  txt(s, 'If the app or the AI is unavailable, the app says so and everything else keeps working.', { x: 0.7, y: 6.3, w: 11.9, h: 0.4, fontSize: 14, color: '9AA6D6', align: 'center' });
+}
+
+// 11 · Thank you / Questions
+pres.addSection({ title: 'Close' });
+{
+  const s = slideOf('DARK', 11, 'Close', 'Q&A (5 minutes, not part of the 5-minute presentation). Use Q_and_A_Prep.md for who answers which question.\nIF YOU PLAYED THE VIDEO AND THE JUDGES ASK TO SEE IT LIVE: Nizar Alt+Tabs to Penny Wise (Demo_Runbook.md part B) and repeats the four steps. Slides 12-17 are backup stills.');
   s.addImage({ path: LOGO, x: 6.04, y: 1.2, w: 1.25, h: 1.3, altText: 'Penny Wise logo' });
   txt(s, 'Thank you', { x: 0.7, y: 2.75, w: 11.93, h: 1.0, fontSize: 54, bold: true, color: C.background1, align: 'center' });
   txt(s, 'Questions?', { x: 0.7, y: 3.75, w: 11.93, h: 0.6, fontSize: 28, color: 'C9D3FF', align: 'center' });
   txt(s, 'Khairul · Nizar · Fawwaz · Amzar — Team ERROR', { x: 0.7, y: 5.2, w: 11.93, h: 0.45, fontSize: 18, color: 'C9D3FF', align: 'center' });
-  txt(s, 'Want to see it live? We can run the app for you now.', { x: 0.7, y: 5.75, w: 11.93, h: 0.4, fontSize: 15, color: '9AA6D6', align: 'center' });
-  s.addNotes('Q&A (5 minutes, not part of the 5-minute presentation). Use Q_and_A_Prep.md for who answers which question.\n\nIF THE JUDGES ASK FOR A LIVE DEMO: Nizar Alt+Tabs to Penny Wise (already open on the demo data, see Demo_Runbook.md part B) and repeats the same four steps. Same speakers as in the video. Slides 11-16 are backup stills.');
 }
 
-// 11 · Backup screenshots
+// 12-17 · Backup screenshots
 pres.addSection({ title: 'Backup' });
 {
   const s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: 'Backup' });
@@ -390,10 +410,10 @@ pres.addSection({ title: 'Backup' });
   shot(s, SHOT('04a-health-check.png'), 0.7, 4.3, hw, hh);
   txt(s, '4 · Health check (the score depends on the data and the date)', { x: 3.4, y: 4.3, w: 4.2, h: 0.6, fontSize: 12, color: C.accent6 });
   card(s, 7.95, 4.3, 4.65, 2.1, { fill: 'E8ECFB', line: 'E8ECFB', noShadow: true });
-  txt(s, 'If the video will not play', { x: 8.2, y: 4.45, w: 4.2, h: 0.4, fontSize: 16, bold: true });
-  txt(s, 'Play SSBT_Demo_Video.mp4 from the folder, or say "here is the same flow from our latest build" and walk through these stills with the same lines.',
+  txt(s, 'If the demo fails', { x: 8.2, y: 4.45, w: 4.2, h: 0.4, fontSize: 16, bold: true });
+  txt(s, 'Live demo fails: type 9 and press Enter to jump to the video. Video will not play: play SSBT_Demo_Video.mp4, or walk through these stills with the same lines.',
     { x: 8.2, y: 4.9, w: 4.2, h: 1.4, fontSize: 13 });
-  s.addNotes('BACKUP ONLY. Show this if the demo video will not play (see Demo_Runbook.md, recovery plan). Narrate the same demo lines while pointing at each screenshot. These are real screenshots of the latest main build with made-up demo data.');
+  s.addNotes('BACKUP ONLY. Show this if neither the live demo nor the video works (see Demo_Runbook.md, recovery plan). Narrate the same demo lines while pointing at each screenshot. These are real screenshots of the latest main build with made-up demo data.');
 }
 
 const big = [
@@ -410,7 +430,7 @@ for (const [f, t, cap, iw, ih] of big) {
   let w = maxW, h = w * ih / iw; if (h > maxH) { h = maxH; w = h * iw / ih; }
   shot(s, SHOT(f), 0.7 + (maxW - w) / 2, 1.4, w, h);
   txt(s, cap, { x: 0.7, y: 1.4 + h + 0.15, w: maxW, h: 0.4, fontSize: 15, color: C.accent6, align: 'center' });
-  s.addNotes('BACKUP ONLY. Use if the demo video will not play: point at the screen and say the same demo line for this step.');
+  s.addNotes('BACKUP ONLY. Use if the demo fails: point at the screen and say the same demo line for this step.');
 }
 
 (async () => {

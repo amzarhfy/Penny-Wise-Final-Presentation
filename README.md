@@ -2,24 +2,24 @@
 
 Final round: **Friday 18 December 2026**. Presentation + demo **≤ 5:00** (planned 4:38), then 5:00 of judges' Q&A.
 
-**The demo is a recorded video** (slide 4, 1:34, silent and captioned), narrated live by the team, as the event instructions allow. **If the judges ask for a live demo, we run the app after the slides** (`Demo_Runbook.md` part B).
+**Order: all the slides first, then the demo, then Thank you.** The demo has **two options, chosen on the day**: **A**, a recorded video (slide 9, 1:34, silent and captioned, narrated live; total 4:36), or **B**, a live demo of the real app (slide 10; total 4:49). Hide the demo slide you don't use. The deck ships in option A (slide 10 hidden). See `Demo_Runbook.md`.
 
 ## Deliverables
 
 | File | What it is |
 |---|---|
-| `SSBT_Final_Presentation.pptx` | 10 main slides plus 6 backup slides, with speaker notes (time budget, cues, exact lines, video times) on every slide. The demo video is embedded in slide 4 and starts by itself |
+| `SSBT_Final_Presentation.pptx` | 11 main slides (two of them are the demo options; one is hidden) plus 6 backup slides, with speaker notes (time budget, cues, exact lines, video times) on every slide. The demo video is embedded in slide 9 and starts by itself |
 | `SSBT_Demo_Video.mp4` | The demo video on its own (1920×1080, 1:34, silent, captioned): a backup if the embedded copy won't play |
-| `SSBT_Final_Presentation.pdf` | PDF backup of all 16 slides, exported by Microsoft PowerPoint (slide 4 shows the video's opening card only) |
-| `Presenter_Script_4_Members.md` | Who says what, timed sections, exact narration, handoffs, video cues |
-| `Demo_Runbook.md` | A: playing the video and its timeline · B: live demo on request (setup, demo data, clicks) · C: recovery plan · D: how the video was made |
+| `SSBT_Final_Presentation.pdf` | PDF backup of all 17 slides, both demo options included, exported by Microsoft PowerPoint (slide 9 shows the video's opening card only) |
+| `Presenter_Script_4_Members.md` | Who says what, timed sections for both demo options, exact narration, handoffs, video and live cues |
+| `Demo_Runbook.md` | Choosing the option · A: the video and its timeline · B: the live demo (setup, demo data, clicks) · C: recovery plan · D: how the video was made |
 | `Q_and_A_Prep.md` | 29 likely judge questions with code-accurate answers, each assigned to a member (including questions about the video) |
 | `demo-data-seed/` | Made-up demo data (no real records, no API key). Copy it before each run, as the runbook says |
 | `screenshots/` | Real screenshots of the latest build running on the demo data, the video's poster frame and a still of the real AI answer |
 | `_tools/` | Scripts that rebuild everything (see below) |
 | `_work/` | Read-only clone of `main` used for checking and testing, test log, slide renders, the raw video takes and frames. **About 0.6 GB**: delete after the final if you need the space |
 
-Slide order: 1 Title · 2 Problem · 3 Solution · 4 Demo video · 5 Classes & inheritance · 6 Exceptions · 7 Arrays & file I/O · 8 AI feature · 9 Real-world value · 10 Thank you / Questions (offers the live demo) · 11–16 Backup stills.
+Slide order: 1 Title · 2 Problem · 3 Solution · 4 Classes & inheritance · 5 Exceptions · 6 Arrays & file I/O · 7 AI feature · 8 Real-world value · **9 Demo: video (option A)** · **10 Demo: live (option B)** · 11 Thank you / Questions · 12–17 Backup stills.
 
 ## What was checked, and against what
 
@@ -33,14 +33,15 @@ Slide order: 1 Title · 2 Problem · 3 Solution · 4 Demo video · 5 Classes & i
 
 ## To confirm before Friday
 
-1. **`[DEMO LAPTOP — CONFIRM]`**: whose laptop runs the demo. It needs JDK 25 and one earlier run of `mvnw.cmd javafx:run` so Maven dependencies are cached (Runbook A3).
-2. **The video plays on the presenting machine.** It worked in PowerPoint on this PC (embedded, autoplay on slide 4). Check once on the venue PC or projector, and carry `SSBT_Demo_Video.mp4` on a USB stick.
-3. **Live demo readiness** (only if the judges ask): the app open on the demo data before the session, the key added by its owner, internet available (Runbook B1–B5).
-4. **SDG 4 and SDG 12** (slide 9) come from the team's pitch-video script, not the report. Confirm these are the SDGs the team registered.
+1. **Which demo option.** Decide on the day and hide the other demo slide (Runbook, "Choosing the option"). The live option has only 11 s spare.
+2. **The video plays on the presenting machine.** It worked in PowerPoint on this PC (embedded, autoplay on slide 9). Check once on the venue PC or projector, and carry `SSBT_Demo_Video.mp4` on a USB stick.
+3. **Live demo readiness** (option B, or if the judges ask after the video): the app open on the demo data before the session, the key added by its owner, internet available (Runbook B1–B5).
+4. **SDG 4 and SDG 12** (slide 8) come from the team's pitch-video script, not the report. Confirm these are the SDGs the team registered.
 5. **Team name spelling:** the report says "Group: ERROR" and the pitch says "Team ERROR". Confirm this matches the hackathon registration.
 6. **Event wording on slide 1** ("WIX1002 · FOP Hackathon 2026 · Final round") and the faculty line. Adjust if the organisers use a different name.
-7. **Roles and speaking order:** the split follows the roles you gave and gives each member about 1:00–1:20 of speaking. Nizar starts the video, and drives the live demo if one is asked for. Agree it as a team.
+7. **Roles and speaking order:** the split follows the roles you gave and gives each member about 1:00–1:25 of speaking. Nizar starts the video, or drives the live demo. Agree it as a team.
 8. **Venue setup:** projector, clicker, whether PowerPoint on the venue PC plays embedded video, whether Wi-Fi is available (only the live AI step needs it), and whether you may use your own laptop.
+9. **`[DEMO LAPTOP — CONFIRM]`**: whose laptop runs the demo. It needs JDK 25 and one earlier run of `mvnw.cmd javafx:run` so Maven dependencies are cached (Runbook B3).
 
 No `[TEAM NAME — CONFIRM]` or `[TRACK — CONFIRM]` placeholders were needed: both are stated in the submitted report.
 
@@ -74,13 +75,15 @@ node make-demo-video.js; node timing-check.js; node build-deck.js; node gen-scri
 ```
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File set-autoplay.ps1 -Pptx "$PWD\..\SSBT_Final_Presentation.pptx"
-```
-
-```powershell
 powershell -ExecutionPolicy Bypass -File export.ps1 -Pptx "$PWD\..\SSBT_Final_Presentation.pptx" -Pdf "$PWD\..\SSBT_Final_Presentation.pdf" -PngDir "$PWD\..\_work\render"
 ```
 
-`make-demo-video.js` needs the recorded takes in `_work` (see `Demo_Runbook.md` part D). Close the deck in PowerPoint before rebuilding, or set `DECK_OUT` to build to another path. `export.ps1` and `set-autoplay.ps1` never close a PowerPoint window you already have open.
+```powershell
+powershell -ExecutionPolicy Bypass -File set-demo-mode.ps1 -Pptx "$PWD\..\SSBT_Final_Presentation.pptx" -Mode video
+```
 
-`_tools/content.js` is the single source for the narration. Edit the words there, and the speaker notes, the script and the timing check all follow. `timing-check.js` fails if any part runs over its slot at 140 words per minute, if a demo line doesn't fit its part of the video at 125 words per minute, or if the total goes over 5:00.
+Export the PDF before setting the mode, so the PDF keeps both demo slides. `set-demo-mode.ps1` turns on the video's autoplay and hides the unused demo slide.
+
+`make-demo-video.js` needs the recorded takes in `_work` (see `Demo_Runbook.md` part D). Close the deck in PowerPoint before rebuilding, or set `DECK_OUT` to build to another path. `export.ps1` and `set-demo-mode.ps1` never close a PowerPoint window you already have open.
+
+`_tools/content.js` is the single source for the narration. Edit the words there, and the speaker notes, the script and the timing check all follow. `timing-check.js` fails if any part runs over its slot at 140 words per minute, if a demo line doesn't fit its part of the video at 125 words per minute, or if either demo option takes the total over 5:00.

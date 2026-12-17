@@ -87,7 +87,7 @@ No. The chat only returns text, and every reply is logged to `ai_log.txt` before
 **21. What happens if the internet or the AI is down?** — *Amzar*
 `AIHelper` throws `AIServiceException`, and the chat shows "The AI advisor is unavailable right now — everything else in Penny Wise still works." Tracking, budgets and the health score don't need the internet.
 
-**22. Why did the starter question not work?** (only if a judge clicks it in a live demo) — *Khairul*
+**22. Why did the starter question not work?** (only if a judge tries it in a live demo) — *Khairul*
 The scope checker is deliberately strict, keyword-based Java. "How do I start saving for a laptop?" has no word it recognises as money-related ("saving" alone isn't in its list), so it asks for more detail instead of guessing. Rephrasing with "save money" or "spending" works. It's a known limitation we would tune next.
 
 **26. The AI answer showed "##" and "**", and used dollars. Why?** — *Amzar*
@@ -95,13 +95,15 @@ The Advisor shows the AI's reply as plain text, so the Markdown formatting symbo
 
 ---
 
-## The demo video
+## The demo
+
+Q27–Q29 apply if we played the video (option A). After a live demo, Q21 and Q22 matter most.
 
 **27. Was the demo real? Why a video?** — *Nizar*
 Yes. It was recorded on 16 Dec 2026 from the real app on the latest merged code, with made-up demo data and a real answer from the ILMU AI service. We only cut waiting time (the AI took about 10 seconds), and the video says so on screen. We used a video so the demo fits the 5 minutes and doesn't depend on venue Wi-Fi.
 
 **28. Can you show it live?** — *Nizar* (drives), same speakers as the video
-"Of course." Nizar switches to Penny Wise, which is already open on the demo data, and we repeat the four steps (`Demo_Runbook.md` part B). If the AI is slow or offline, the fallback message appears. That is the `AIServiceException` path working.
+"Of course." Nizar switches to Penny Wise, which is already open on the demo data, and we repeat the steps with the live lines (`Demo_Runbook.md` part B, script slide 10). If the AI is slow or offline, the fallback message appears. That is the `AIServiceException` path working.
 
 **29. Was the AI answer picked or edited?** — *Khairul*
 No. The reply in the video is exactly what the AI returned in that take. We recorded the flow twice, because the first recording missed the pop-up dialogs, not to choose a better answer. Answers vary each time, so a live answer will be worded differently.
@@ -126,5 +128,6 @@ Yes. `build-exe.cmd` builds a portable `PennyWise.exe` with its own Java runtime
 - Don't say the AI is personalised to the user's own transactions (see Q18).
 - Don't present Quick-Add, refunds, subscriptions or PayLater as GUI features (see Q16).
 - Don't quote the health score as a fixed number in a live demo: it depends on the data and the date (it was 92 in the video).
+- After a live demo, don't claim the restart was shown: say the data is saved in text files (the video shows the restart).
 - Don't call the video a live demo. Say "recorded from the real app on 16 Dec"; only waiting time was cut.
 - Don't mention test numbers other than 1,128 / 0 failures, and say they come from 16 Dec 2026.
