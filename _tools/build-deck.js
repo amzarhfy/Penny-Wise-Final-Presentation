@@ -17,9 +17,6 @@ const ALT = {
   '00-first-time-setup-crop.png': 'Penny Wise first-time setup screen: Welcome to Penny Wise, with empty fields for starting money, a savings goal, emergency and other savings',
   '05-advisor-ai-answer.png': 'Penny Wise Advisor screen: the question about cutting food spending for a laptop goal, the start of a real AI answer, and a health score of 92 out of 100',
 };
-const VIDEO = path.join(ROOT, 'SSBT_Demo_Video.mp4');
-const POSTER = 'data:image/png;base64,' + require('fs').readFileSync(SHOT('00-demo-video-poster.png')).toString('base64');
-const mmss = x => `${Math.floor(x / 60)}:${String(Math.round(x % 60)).padStart(2, '0')}`;
 
 const THEME = {
   name: 'Penny Wise',
@@ -91,7 +88,7 @@ function notesFor(n) {
   const total = s.parts.reduce((a, p) => a + p.secs, 0);
   const lines = [`TIME BUDGET: ${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}  (${s.title})`, ''];
   for (const p of s.parts) {
-    lines.push(`${p.speaker.toUpperCase()} (${p.secs}s${p.video ? `, video ${mmss(p.video[0])}–${mmss(p.video[1])}` : ''})`);
+    lines.push(`${p.speaker.toUpperCase()} (${p.secs}s)`);
     if (p.cue) lines.push(`[CUE] ${p.cue}`);
     lines.push(p.say);
     if (p.handoff) lines.push(`→ hand over to ${p.handoff}`);
@@ -354,30 +351,20 @@ pres.addSection({ title: 'Value' });
     { x: 8.25, y: 4.8, w: 4.2, h: 1.4, fontSize: 15, paraSpaceAfter: 8 });
 }
 
-// 9 / 10 · Demo, after the slides. Two options, chosen on the day: the unused slide is hidden
-// (set-demo-mode.ps1 -Mode video|live, or right-click → Hide Slide in PowerPoint).
-pres.addSection({ title: 'Demo (one option is hidden)' });
+// 9 · Live demo. The first-time setup is done beforehand (it is in the demo data), so it is shown here as a real screenshot.
+pres.addSection({ title: 'Live demo' });
 {
-  const s = slideOf('DARK', 9, 'Demo (one option is hidden)', 'DEMO OPTION A: RECORDED VIDEO. Hide this slide if you run the live demo (slide 10) instead.');
-  s.addText('Demo', { placeholder: 'title' });
-  txt(s, 'Recorded from the real app · 1:34 · made-up demo data', { x: 4.1, y: 0.66, w: 8.5, h: 0.4, fontSize: 15, color: '9AA6D6', align: 'right' });
-  const vw = 10.6, vh = vw * 9 / 16, vx = (13.333 - vw) / 2, vy = 1.35;
-  s.addShape(pres.shapes.RECTANGLE, { x: vx - 0.03, y: vy - 0.03, w: vw + 0.06, h: vh + 0.06, fill: { color: '2A3360' }, line: { color: '3C4778', width: 0.75 } });
-  s.addMedia({ type: 'video', path: VIDEO, cover: POSTER, x: vx, y: vy, w: vw, h: vh, objectName: 'Demo video' });
-}
-{
-  const s = slideOf('DARK', 10, 'Demo (one option is hidden)', 'DEMO OPTION B: LIVE. Hide this slide if you play the recorded video (slide 9) instead. Setup: Demo_Runbook.md part B. Nizar drives; same speakers and steps as the video.');
+  const s = slideOf('DARK', 9, 'Live demo', 'LIVE DEMO. Setup: Demo_Runbook.md. Nizar clicks; each feature owner says one line.');
   s.addText('Live demo', { placeholder: 'title' });
   txt(s, 'The real app, running now · made-up demo data', { x: 4.1, y: 0.66, w: 8.5, h: 0.4, fontSize: 15, color: '9AA6D6', align: 'right' });
-  // 0 · first-time setup: done before the demo, shown as a real screenshot so no time is spent on it live
   txt(s, '0 · First-time setup (done before the demo)', { x: 0.7, y: 1.4, w: 6.4, h: 0.4, fontSize: 16, bold: true, color: 'C9D3FF' });
   const iw = 6.4, ih = iw * 560 / 980;
   s.addShape(pres.shapes.RECTANGLE, { x: 0.66, y: 1.86, w: iw + 0.08, h: ih + 0.08, fill: { color: '2A3360' }, line: { color: '3C4778', width: 0.75 } });
   s.addImage({ path: SHOT('00-first-time-setup-crop.png'), x: 0.7, y: 1.9, w: iw, h: ih, altText: ALT['00-first-time-setup-crop.png'] });
-  txt(s, 'The real first screen of the app. We entered the demo starting point beforehand, so the live demo starts on the Overview.',
+  txt(s, 'The real first screen of Penny Wise: starting balance and savings. Our demo data already has it filled in.',
     { x: 0.7, y: 1.95 + ih + 0.12, w: iw, h: 0.6, fontSize: 13, color: '9AA6D6' });
   const steps = [
-    ['1', 'Add a spending', 'Bubble tea, RM 8.50 · balance updates', 'Amzar', HEX.accent3],
+    ['1', 'Add a spending', 'Bubble tea, RM 8.50 · saved, balance updates', 'Amzar', HEX.accent3],
     ['2', 'Budget counts it', 'Food & drinks goes up · −50 limit rejected', 'Fawwaz', HEX.accent2],
     ['3', 'Health check + AI', 'Score from Java · AI gives advice only', 'Khairul', HEX.accent1],
     ['4', 'Saved for next time', 'Everything is in local .txt files', 'Nizar', HEX.accent5],
@@ -393,17 +380,17 @@ pres.addSection({ title: 'Demo (one option is hidden)' });
   txt(s, 'If the AI is unavailable, the app says so and everything else keeps working.', { x: 7.5, y: 5.85, w: 5.1, h: 0.6, fontSize: 13, color: '9AA6D6' });
 }
 
-// 11 · Thank you / Questions
+// 10 · Thank you / Questions
 pres.addSection({ title: 'Close' });
 {
-  const s = slideOf('DARK', 11, 'Close', 'Q&A (5 minutes, not part of the 5-minute presentation). Use Q_and_A_Prep.md for who answers which question.\nIF YOU PLAYED THE VIDEO AND THE JUDGES ASK TO SEE IT LIVE: Nizar Alt+Tabs to Penny Wise (Demo_Runbook.md part B) and repeats the four steps. Slides 12-17 are backup stills.');
+  const s = slideOf('DARK', 10, 'Close', 'Q&A (5 minutes, not part of the 5-minute presentation). Use Q_and_A_Prep.md for who answers which question. Slides 11-16 are backup stills.');
   s.addImage({ path: LOGO, x: 6.04, y: 1.2, w: 1.25, h: 1.3, altText: 'Penny Wise logo' });
   txt(s, 'Thank you', { x: 0.7, y: 2.75, w: 11.93, h: 1.0, fontSize: 54, bold: true, color: C.background1, align: 'center' });
   txt(s, 'Questions?', { x: 0.7, y: 3.75, w: 11.93, h: 0.6, fontSize: 28, color: 'C9D3FF', align: 'center' });
   txt(s, 'Khairul · Nizar · Fawwaz · Amzar — Team ERROR', { x: 0.7, y: 5.2, w: 11.93, h: 0.45, fontSize: 18, color: 'C9D3FF', align: 'center' });
 }
 
-// 12-17 · Backup screenshots
+// 11-16 · Backup screenshots
 pres.addSection({ title: 'Backup' });
 {
   const s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: 'Backup' });
@@ -419,9 +406,9 @@ pres.addSection({ title: 'Backup' });
   txt(s, '4 · Health check (the score depends on the data and the date)', { x: 3.4, y: 4.3, w: 4.2, h: 0.6, fontSize: 12, color: C.accent6 });
   card(s, 7.95, 4.3, 4.65, 2.1, { fill: 'E8ECFB', line: 'E8ECFB', noShadow: true });
   txt(s, 'If the demo fails', { x: 8.2, y: 4.45, w: 4.2, h: 0.4, fontSize: 16, bold: true });
-  txt(s, 'Live demo fails: type 9 and press Enter to jump to the video. Video will not play: play SSBT_Demo_Video.mp4, or walk through these stills with the same lines.',
+  txt(s, 'Say "Here is the same flow from our latest build" and walk through these stills with the same lines. Or play SSBT_Demo_Video.mp4 (recorded from the real app).',
     { x: 8.2, y: 4.9, w: 4.2, h: 1.4, fontSize: 13 });
-  s.addNotes('BACKUP ONLY. Show this if neither the live demo nor the video works (see Demo_Runbook.md, recovery plan). Narrate the same demo lines while pointing at each screenshot. These are real screenshots of the latest main build with made-up demo data.');
+  s.addNotes('BACKUP ONLY. Show this if the live demo fails (see Demo_Runbook.md, recovery plan). Narrate the same demo lines while pointing at each screenshot. These are real screenshots of the latest main build with made-up demo data.');
 }
 
 const big = [

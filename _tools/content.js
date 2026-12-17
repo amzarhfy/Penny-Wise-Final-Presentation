@@ -1,9 +1,7 @@
 // Single source for the spoken script: used for the PPTX speaker notes, Presenter_Script_4_Members.md
 // and the timing check. Every claim here was checked against mkhaifit08-eng/penny-wise main @ 5094e96.
 // cue = what happens on screen (not spoken). say = exact narration. secs = time budget for that part.
-// Order: slides first, demo after. The demo has two options, chosen on the day: mode 'video' (slide 9, recorded 16 Dec 2026,
-// real app, real AI answer) or mode 'live' (slide 10, the real app run live). The unused demo slide is hidden in PowerPoint.
-// Parts without a mode are spoken in both options.
+// Order: slides 1-8 first, then the live demo (slide 9, which also shows the first-time setup screen), then Thank you.
 
 module.exports = [
   { slide: 1, title: 'Title: team, track, members', parts: [
@@ -43,47 +41,28 @@ module.exports = [
       say: "Why it matters: students get one place to track, plan and improve their money, with data kept on their own computer. It supports SDG 4 and SDG 12, and all 1,128 automated tests pass. Now let's see it running. Nizar?",
       handoff: 'Nizar' },
   ]},
-  // OPTION A · slide 9 plays SSBT_Demo_Video.mp4 (1:34, silent, captioned). The team narrates live over it.
-  // video: [start, end] in seconds of the video. Each speaker starts when their numbered caption appears.
-  // secs = that speaker's share of the video (from make-demo-video.js / demo-video-segments.json).
-  { slide: 9, title: 'Demo · option A: video', demo: true, mode: 'video', parts: [
-    { speaker: 'Nizar', secs: 12, video: [0, 12], cue: 'Slide 9: the video starts by itself (if it does not, click it once). Opening card, then the Overview.',
-      say: "This is our demo, recorded from the real app. First, the Overview: balance, money in and out, and budget used. Amzar?",
-      handoff: 'Amzar' },
-    { speaker: 'Amzar', secs: 14, video: [12, 26], cue: 'Caption "1 · Add a spending". The Add transaction dialog opens; Bubble tea, 8.50 is saved; the balance drops to RM 1,303.00.',
-      say: "We record a bubble tea, eight ringgit fifty. TransactionService checks it and saves it to a text file, and the balance drops straight away. Fawwaz?",
-      handoff: 'Fawwaz' },
-    { speaker: 'Fawwaz', secs: 26, video: [26, 52], cue: 'Caption "2 · The budget counts it". Food & drinks shows RM 61.00; then −50 for Fun is typed; the error dialog appears; Fun stays RM 30.00.',
-      say: "Nobody typed that spending in twice. The Budget Planner counts it from Amzar's transaction, so Food and drinks is now sixty-one ringgit. Now a negative limit: it's rejected with a clear message, and Fun stays at thirty. Khairul?",
-      handoff: 'Khairul' },
-    { speaker: 'Khairul', secs: 33, video: [52, 85], cue: 'Caption "3 · Health check": score 92/100 appears; then the question is asked; caption says the ~10 s AI wait was cut; the real AI answer scrolls.',
-      say: "One click on Check gives a health score out of a hundred. Java calculates it from our spending and budget, not the AI. Then we ask the Advisor how to cut food spending for a laptop. This is a real reply from the ILMU AI service; we only cut the ten-second wait. It is advice only, and it never changes our records.",
-      handoff: 'Nizar' },
-    { speaker: 'Nizar', secs: 9, video: [85, 94], cue: 'Caption "4 · App closed and reopened": Bubble tea is still in the list. When the video ends, click to slide 11.',
-      say: "Finally we close and reopen the app. The bubble tea is still there, loaded from the text files." },
-  ]},
-  // OPTION B · slide 10: the real app, live. Nizar drives; same speakers and steps as the video.
-  // No close-and-reopen live (the app takes ~20 s to start); Nizar states that the data is saved instead.
-  // No first-time setup live either: it is done beforehand (Runbook B1 seed), and slide 10 shows a screenshot of that screen.
+  // Slide 9 · LIVE DEMO of the real app on made-up demo data. Nizar clicks; each feature owner says one line.
+  // The first-time setup is NOT done live: the demo data already contains it, and slide 9 shows a real screenshot of it.
+  // No close-and-reopen live either (the app takes ~20 s to start); Nizar states that the data is saved instead.
   // secs include the clicking and the AI wait (about 10 s on 16 Dec 2026), which Khairul talks over.
-  { slide: 10, title: 'Demo · option B: live', demo: true, mode: 'live', parts: [
-    { speaker: 'Nizar', secs: 14, cue: 'Slide 10 on screen: point at the setup screenshot. Then Alt+Tab to Penny Wise (already open on the Overview, demo data).',
-      say: "New users start on this setup screen: a starting balance and any savings. We did it beforehand. Now the real app, live: balance, money in and out, and budget used. Amzar?",
+  { slide: 9, title: 'Live demo', demo: true, parts: [
+    { speaker: 'Nizar', secs: 10, cue: 'Slide 9: point at the setup screenshot. Then Alt+Tab to Penny Wise (already open on the Overview, demo data).',
+      say: "Penny Wise starts with this one-minute setup: a starting balance and any savings. We did it beforehand, so here is the app.",
       handoff: 'Amzar' },
-    { speaker: 'Amzar', secs: 18, cue: 'Nizar: Add transaction → Money out → Bubble tea, 8.50, Food & Beverages → Add transaction. The balance drops by RM 8.50.',
-      say: "We record a bubble tea, eight ringgit fifty. TransactionService checks it and saves it to a text file, and the balance drops straight away. Fawwaz?",
+    { speaker: 'Amzar', secs: 12, cue: 'Nizar: Add transaction → Bubble tea, 8.50 (Food & Beverages) → Add transaction. The balance drops by RM 8.50.',
+      say: "I add a bubble tea, eight fifty. It's saved to a text file, and the balance drops.",
       handoff: 'Fawwaz' },
-    { speaker: 'Fawwaz', secs: 28, cue: 'Nizar: Budget → point at Food & drinks → pencil on Fun → type -50 → Save limit → error dialog → OK. Fun stays RM 30.00.',
-      say: "Nobody typed that spending in twice. The Budget Planner counts it from Amzar's transaction, so Food and drinks has gone up by eight fifty. Now a negative limit for Fun: it's rejected with a clear message, and the limit stays at thirty. Khairul?",
+    { speaker: 'Fawwaz', secs: 16, cue: 'Nizar: Budget (Food & drinks has gone up) → pencil on Fun → type -50 → Save limit → error dialog → OK.',
+      say: "The budget counts it automatically: Food and drinks went up by eight fifty. A negative limit is rejected with a clear message, and nothing is saved.",
       handoff: 'Khairul' },
-    { speaker: 'Khairul', secs: 38, cue: 'Nizar: Advisor → Check → click the question box → Ctrl+V → Ask, then wait without clicking (the window freezes until the reply). No reply after about 15 s of waiting: carry on.',
-      say: "One click on Check gives a health score out of a hundred. Java calculates it from our spending and budget, not the AI. Now we ask the Advisor how to cut food spending for a laptop. The question goes to the ILMU AI service, so it takes a few seconds. The reply is advice only: the AI never changes our records.",
+    { speaker: 'Khairul', secs: 30, cue: 'Nizar: Advisor → Check → click the question box → Ctrl+V → Ask, then wait without clicking. No reply after about 10 s of waiting: carry on.',
+      say: "Java calculates the health score, not the AI. Now we ask the Advisor; the question goes to the ILMU AI service. Its reply is advice only and never changes our records. If the AI is down, the app says so and everything else still works.",
       handoff: 'Nizar' },
-    { speaker: 'Nizar', secs: 9, cue: 'Nizar Alt+Tabs back to the slide show and clicks to slide 11.',
-      say: "Everything we just entered is already saved in text files, so it is still there the next time the app opens." },
+    { speaker: 'Nizar', secs: 5, cue: 'Nizar Alt+Tabs back to the slide show and clicks to slide 10.',
+      say: "It's all saved in text files for next time." },
   ]},
-  { slide: 11, title: 'Thank you', parts: [
-    { speaker: 'Khairul', secs: 5, cue: 'Slide 11 (Thank you / Questions).',
+  { slide: 10, title: 'Thank you', parts: [
+    { speaker: 'Khairul', secs: 5, cue: 'Slide 10 (Thank you / Questions).',
       say: "Thank you. We're happy to take your questions." },
   ]},
 ];

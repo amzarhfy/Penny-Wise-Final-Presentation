@@ -18,7 +18,7 @@ One owner per feature. Amzar: Feature 1 Financial Tracker. Fawwaz: Feature 2 Bud
 Integration between features. Feature 1 and Feature 2 first had separate, incompatible ID counters, so we agreed a shared ID counter contract and migrated to one (`SharedCounterMigrator`, `docs/technical-design/SHARED_ID_COUNTER_CONTRACT.md`). We were also strict that missing data is never treated as zero: the health check shows "—" for areas without enough data.
 
 **4. How do you know it works?** — *Khairul*
-1,128 automated JUnit tests across 108 test classes, with 0 failures and 0 errors. We ran `mvnw test` on the final `main` branch on 16 Dec 2026. We also ran the whole demo flow in the real app, including a close-and-reopen restart, and recorded that run for the demo video.
+1,128 automated JUnit tests across 108 test classes, with 0 failures and 0 errors. We ran `mvnw test` on the final `main` branch on 16 Dec 2026. We also ran the whole demo flow in the real app, including a close-and-reopen restart.
 
 ---
 
@@ -87,7 +87,7 @@ No. The chat only returns text, and every reply is logged to `ai_log.txt` before
 **21. What happens if the internet or the AI is down?** — *Amzar*
 `AIHelper` throws `AIServiceException`, and the chat shows "The AI advisor is unavailable right now — everything else in Penny Wise still works." Tracking, budgets and the health score don't need the internet.
 
-**22. Why did the starter question not work?** (only if a judge tries it in a live demo) — *Khairul*
+**22. Why did the starter question not work?** (only if a judge tries it) — *Khairul*
 The scope checker is deliberately strict, keyword-based Java. "How do I start saving for a laptop?" has no word it recognises as money-related ("saving" alone isn't in its list), so it asks for more detail instead of guessing. Rephrasing with "save money" or "spending" works. It's a known limitation we would tune next.
 
 **26. The AI answer showed "##" and "**", and used dollars. Why?** — *Amzar*
@@ -97,16 +97,14 @@ The Advisor shows the AI's reply as plain text, so the Markdown formatting symbo
 
 ## The demo
 
-Q27–Q29 apply if we played the video (option A). After a live demo, Q21 and Q22 matter most.
+**27. Why didn't you show the first-time setup live?** — *Nizar*
+It takes about a minute of typing, so we did it before the session and showed the real setup screen on the demo slide. It asks for the money you can spend now and any savings, and saves them as your opening balance, not as income. Our demo data starts from RM 800 and a "New laptop" goal.
 
-**27. Was the demo real? Why a video?** — *Nizar*
-Yes. It was recorded on 16 Dec 2026 from the real app on the latest merged code, with made-up demo data and a real answer from the ILMU AI service. We only cut waiting time (the AI took about 10 seconds), and the video says so on screen. We used a video so the demo fits the 5 minutes and doesn't depend on venue Wi-Fi.
+**28. Why didn't you restart the app to show the data is saved?** — *Nizar* (Amzar for file I/O)
+Starting the app takes about 20 seconds, which we didn't want to spend in a 5-minute slot. We tested it: after closing and reopening, the bubble tea and the new balance are still there, loaded from the text files. We can restart it now if you'd like to see it.
 
-**28. Can you show it live?** — *Nizar* (drives), same speakers as the video
-"Of course." Nizar switches to Penny Wise, which is already open on the demo data, and we repeat the steps with the live lines (`Demo_Runbook.md` part B, script slide 10). If the AI is slow or offline, the fallback message appears. That is the `AIServiceException` path working.
-
-**29. Was the AI answer picked or edited?** — *Khairul*
-No. The reply in the video is exactly what the AI returned in that take. We recorded the flow twice, because the first recording missed the pop-up dialogs, not to choose a better answer. Answers vary each time, so a live answer will be worded differently.
+**29. Is the AI answer the same every time?** — *Khairul*
+No. It comes live from the ILMU AI service, so the wording changes each time. What doesn't change is that it's advice only: it never edits records, and the score on screen comes from Java.
 
 ---
 
@@ -127,7 +125,6 @@ Yes. `build-exe.cmd` builds a portable `PennyWise.exe` with its own Java runtime
 
 - Don't say the AI is personalised to the user's own transactions (see Q18).
 - Don't present Quick-Add, refunds, subscriptions or PayLater as GUI features (see Q16).
-- Don't quote the health score as a fixed number in a live demo: it depends on the data and the date (it was 92 in the video).
-- After a live demo, don't claim the restart was shown: say the data is saved in text files (the video shows the restart).
-- Don't call the video a live demo. Say "recorded from the real app on 16 Dec"; only waiting time was cut.
+- Don't quote the health score as a fixed number: it depends on the data and the date (it was 92 on 16 Dec).
+- Don't claim the restart was shown live: say the data is saved in text files, and offer to restart (Q28).
 - Don't mention test numbers other than 1,128 / 0 failures, and say they come from 16 Dec 2026.

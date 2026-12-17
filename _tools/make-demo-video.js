@@ -7,20 +7,19 @@ const ROOT = path.resolve(__dirname, '..'), WORK = path.join(ROOT, '_work'), TMP
 const OUT = path.join(ROOT, 'SSBT_Demo_Video.mp4');
 const RECORDED = '16 Dec 2026';
 
+// Short cut (17 Dec 2026): no opening card or Overview tour; each step keeps only the moment that shows the result.
 const CLIPS = [
-  { speaker: 'Nizar',   card: true, dur: 2.5 },
-  { speaker: 'Nizar',   src: 'main',   from: 0.3,   to: 9.6,  cap: 'Overview: balance, money in and out, budget used' },
-  { speaker: 'Amzar',   src: 'main',   from: 10.0,  to: 24.0, cap: '1 · Add a spending: Bubble tea, RM 8.50.  Balance RM 1,311.50 → RM 1,303.00' },
-  { speaker: 'Fawwaz',  src: 'main',   from: 28.8,  to: 37.8, cap: '2 · The budget counts it automatically: Food & drinks now RM 61.00 of RM 200' },
-  { speaker: 'Fawwaz',  src: 'main',   from: 37.8,  to: 46.3, cap: 'Try an invalid limit for Fun: −50' },
-  { speaker: 'Fawwaz',  src: 'main',   from: 46.3,  to: 50.5, cap: 'Rejected with a clear message. Nothing is saved.' },
-  { speaker: 'Fawwaz',  src: 'main',   from: 56.3,  to: 61.0, cap: 'The Fun limit is still RM 30.00' },
-  { speaker: 'Khairul', src: 'main',   from: 61.0,  to: 67.5, cap: '3 · Health check: the score is calculated in Java, not by the AI' },
-  { speaker: 'Khairul', src: 'main',   from: 74.5,  to: 79.8, cap: 'Ask the AI Advisor (live ILMU AI service)' },
-  { speaker: 'Khairul', src: 'main',   from: 79.8,  to: 80.8, cap: 'Waiting for the AI reply: about 10 s cut from the video' },
-  { speaker: 'Khairul', src: 'main',   from: 88.4,  to: 91.0, cap: 'Waiting for the AI reply: about 10 s cut from the video' },
-  { speaker: 'Khairul', src: 'main',   from: 110.2, to: 128.0, cap: 'Real AI answer. Advice only: it never changes your records.' },
-  { speaker: 'Nizar',   src: 'reopen', from: 0.3,   to: 9.0,  cap: '4 · App closed and reopened: Bubble tea is still there, loaded from the text files' },
+  { speaker: 'Amzar',   src: 'main',   from: 10.0,  to: 19.0,  cap: '1 · Add a spending: Bubble tea, RM 8.50  →  balance RM 1,303.00' },
+  { speaker: 'Fawwaz',  src: 'main',   from: 30.0,  to: 34.0,  cap: '2 · The budget counts it: Food & drinks RM 61.00 of RM 200' },
+  { speaker: 'Fawwaz',  src: 'main',   from: 43.0,  to: 46.3,  cap: 'Invalid limit for Fun: −50' },
+  { speaker: 'Fawwaz',  src: 'main',   from: 46.3,  to: 49.0,  cap: 'Rejected with a clear message. Nothing is saved.' },
+  { speaker: 'Fawwaz',  src: 'main',   from: 57.0,  to: 59.0,  cap: 'The Fun limit is still RM 30.00' },
+  { speaker: 'Khairul', src: 'main',   from: 62.5,  to: 67.5,  cap: '3 · Health score: calculated in Java, not by the AI' },
+  { speaker: 'Khairul', src: 'main',   from: 76.5,  to: 79.8,  cap: 'Ask the AI Advisor (live ILMU AI service)' },
+  { speaker: 'Khairul', src: 'main',   from: 79.8,  to: 80.8,  cap: 'Waiting for the AI reply: about 10 s cut from the video' },
+  { speaker: 'Khairul', src: 'main',   from: 88.4,  to: 90.1,  cap: 'Waiting for the AI reply: about 10 s cut from the video' },
+  { speaker: 'Khairul', src: 'main',   from: 110.2, to: 118.2, cap: 'Real AI answer. Advice only: it never changes your records.' },
+  { speaker: 'Nizar',   src: 'reopen', from: 0.3,   to: 4.3,   cap: '4 · App closed and reopened: Bubble tea is still there' },
 ];
 
 const FONT = "C\\:/Windows/Fonts/seguisb.ttf", FONT_R = "C\\:/Windows/Fonts/segoeui.ttf";
@@ -59,8 +58,8 @@ CLIPS.forEach((c, i) => {
 const list = path.join(TMP, 'list.txt');
 fs.writeFileSync(list, parts.map(p => `file '${p.replace(/\\/g, '/')}'`).join('\n'));
 ff(['-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', '-movflags', '+faststart', OUT]);
-// poster frame for the slide (the opening card) and a check of each speaker's share of the video
-ff(['-ss', '1.2', '-i', OUT, '-frames:v', '1', path.join(ROOT, 'screenshots', '00-demo-video-poster.png')]);
+// poster frame for the slide (the Add transaction dialog) and a check of each speaker's share of the video
+ff(['-ss', '3.0', '-i', OUT, '-frames:v', '1', path.join(ROOT, 'screenshots', '00-demo-video-poster.png')]);
 const dur = c => c.card ? c.dur : +(c.to - c.from).toFixed(2);
 const groups = [];
 CLIPS.forEach(c => { const g = groups[groups.length - 1]; if (g && g.speaker === c.speaker) g.secs += dur(c); else groups.push({ speaker: c.speaker, secs: dur(c) }); });
