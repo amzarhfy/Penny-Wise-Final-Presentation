@@ -1,25 +1,25 @@
 # Penny Wise — Final Round Presentation Pack
 
-Final round: **Friday 18 December 2026**. Presentation + live demo **≤ 5:00** (planned 4:15), then 5:00 of judges' Q&A.
+Final round: **Friday 18 December 2026**. Presentation + live demo **≤ 5:00** (planned 4:18), then 5:00 of judges' Q&A.
 
-**Order: slides 1–8, then a live demo of the real app (slide 9, 1:13), then Thank you.** Slide 9 shows a real screenshot of the first-time setup screen; the setup itself is already in the demo data, so no time is spent typing it live. Then Nizar switches to the app and clicks through four steps while each feature owner says one line. See `Demo_Runbook.md`.
+**Order: the official event banner (slide 1), slides 2–9, then a live demo of the real app (slide 10, 1:13), then Thank you.** Slide 10 shows a real screenshot of the first-time setup screen; the setup itself is already in the demo data, so no time is spent typing it live. Then Nizar switches to the app and clicks through four steps while each feature owner says one line. See `Demo_Runbook.md`.
 
 ## Deliverables
 
 | File | What it is |
 |---|---|
-| `SSBT_Final_Presentation.pptx` | 10 main slides plus 6 backup slides, with speaker notes (time budget, cues, exact lines) on every slide |
+| `SSBT_Final_Presentation.pptx` | 11 main slides plus 6 backup slides, with speaker notes (time budget, cues, exact lines) on every slide |
 | `SSBT_Demo_Video.mp4` | **Backup only**, not in the deck: the same four steps recorded from the real app (0:44, silent, captioned). Play it only if the live app fails |
-| `SSBT_Final_Presentation.pdf` | PDF backup of all 16 slides, exported by Microsoft PowerPoint |
+| `SSBT_Final_Presentation.pdf` | PDF backup of all 17 slides, exported by Microsoft PowerPoint |
 | `Presenter_Script_4_Members.md` | Who says what, timed sections, exact narration, handoffs and demo cues |
 | `Demo_Runbook.md` | Live demo setup, demo data, click-by-click steps, recovery plan, backup video |
 | `Q_and_A_Prep.md` | 29 likely judge questions with code-accurate answers, each assigned to a member (including questions about the demo) |
 | `demo-data-seed/` | Made-up demo data (no real records, no API key). Copy it before each run, as the runbook says |
-| `screenshots/` | Real screenshots of the latest build running on the demo data, the first-time setup screen (slide 9) and a still of the real AI answer |
+| `screenshots/` | Real screenshots of the latest build running on the demo data, the first-time setup screen (slide 10) and a still of the real AI answer |
 | `_tools/` | Scripts that rebuild everything (see below) |
 | `_work/` | Read-only clone of `main` used for checking and testing, test log, slide renders, the raw video takes and frames. **About 0.6 GB**: delete after the final if you need the space |
 
-Slide order: 1 Title · 2 Problem · 3 Solution · 4 Classes & inheritance · 5 Exceptions · 6 Arrays & file I/O · 7 AI feature · 8 Real-world value · **9 Live demo** (with the setup screenshot) · 10 Thank you / Questions · 11–16 Backup stills.
+Slide order: 1 Event banner · 2 Title · 3 Problem · 4 Solution · 5 Classes & inheritance · 6 Exceptions · 7 Arrays & file I/O · 8 AI feature · 9 Real-world value · **10 Live demo** (with the setup screenshot) · 11 Thank you / Questions · 12–17 Backup stills.
 
 ## What was checked, and against what
 
@@ -36,9 +36,9 @@ Slide order: 1 Title · 2 Problem · 3 Solution · 4 Classes & inheritance · 5 
 1. **Live demo readiness:** the app open on the demo data before the session, the key added by its owner, internet available (Runbook step 1). Rehearse it at least twice with a stopwatch.
 2. **Backup:** carry `SSBT_Demo_Video.mp4` and the PDF on a USB stick, in case the live app or the laptop fails.
 3. **The new live lines** are short and untested in a full run. Time one rehearsal: the demo slot is 1:13.
-4. **SDG 4 and SDG 12** (slide 8) come from the team's pitch-video script, not the report. Confirm these are the SDGs the team registered.
+4. **SDG 4 and SDG 12** (slide 9) come from the team's pitch-video script, not the report. Confirm these are the SDGs the team registered.
 5. **Team name spelling:** the report says "Group: ERROR" and the pitch says "Team ERROR". Confirm this matches the hackathon registration.
-6. **Event banner on slide 1:** the official WIX1002 FOP Hackathon UM banner (`_tools/assets/wix1002-fop-hackathon-banner.png`). It is only 718×409 px, so it is kept small; ask the organisers for a higher-resolution copy if you want it bigger.
+6. **Event banner (slide 1, its own slide):** the official WIX1002 FOP Hackathon UM banner (`_tools/assets/wix1002-fop-hackathon-banner.png`). It is only 718×409 px, so at full-slide size it looks a little soft on a big screen: ask the organisers for a higher-resolution copy and drop it in at the same path. Also check the event wording on slide 2 ("WIX1002 · FOP Hackathon 2026 · Final round").
 7. **Roles and speaking order:** the split follows the roles you gave and gives each member about 1:00–1:10 of speaking. Nizar drives the live demo. Agree it as a team.
 8. **Venue setup:** projector, clicker, whether you may use your own laptop (the live demo needs it), and whether Wi-Fi is available (the AI step needs it).
 9. **`[DEMO LAPTOP — CONFIRM]`**: whose laptop runs the demo. It needs JDK 25 and one earlier run of `mvnw.cmd javafx:run` so Maven dependencies are cached (Runbook 1c).

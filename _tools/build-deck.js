@@ -105,23 +105,29 @@ function slideOf(master, n, section, extra) {
 }
 
 // ---------- slides ----------
-pres.addSection({ title: 'Introduction' });
 
-// 1 · Title
+// 1 · Event banner (official, required by the organisers), filling the slide.
+pres.addSection({ title: 'Opening' });
 {
-  const s = slideOf('DARK', 1, 'Introduction');
+  const s = slideOf('DARK', 1, 'Opening');
+  // shortcut: the banner is only 718x409 px, so it looks soft at full size; swap in a larger copy if the organisers have one.
+  const bh = 7.5, bw = bh * 718 / 409;
+  s.addImage({ path: BANNER, x: (13.333 - bw) / 2, y: 0, w: bw, h: bh, altText: 'WIX1002 FOP Hackathon UM, Sem 1 2026/2027. Faculty of Computer Science and Information Technology, Universiti Malaya. In partnership with YTL AI Labs and rednote.' });
+}
+
+pres.addSection({ title: 'Introduction' });
+// 2 · Title
+{
+  const s = slideOf('DARK', 2, 'Introduction');
   s.addImage({ path: LOGO, x: 0.7, y: 0.6, w: 1.25, h: 1.3, altText: 'Penny Wise logo' });
-  // Kept at ~3 in tall: the banner is only 718x409 px and blurs if stretched.
-  const bh = 3.0, bw = bh * 718 / 409;
-  s.addImage({ path: BANNER, x: 12.63 - bw, y: 0.45, w: bw, h: bh, altText: 'WIX1002 FOP Hackathon UM, Sem 1 2026/2027. Faculty of Computer Science and Information Technology, Universiti Malaya. In partnership with YTL AI Labs and rednote.' });
-  txt(s, 'Penny Wise', { x: 2.2, y: 0.62, w: 4.9, h: 0.95, fontSize: 54, bold: true, color: C.background1 });
-  txt(s, 'Smart Student Budget Tracker — track it, plan it, improve it', { x: 0.7, y: 2.0, w: 6.4, h: 0.75, fontSize: 18, color: 'C9D3FF' });
-  const chips = ['Team ERROR', 'Track 8 · Fintech & Personal Finance'];
+  txt(s, 'Penny Wise', { x: 2.2, y: 0.62, w: 9, h: 0.95, fontSize: 54, bold: true, color: C.background1 });
+  txt(s, 'Smart Student Budget Tracker — track it, plan it, improve it', { x: 2.2, y: 1.55, w: 10, h: 0.45, fontSize: 20, color: 'C9D3FF' });
+  const chips = ['Team ERROR', 'Track 8 · Fintech & Personal Finance', 'WIX1002 · FOP Hackathon 2026 · Final round'];
   let cx = 0.7;
   chips.forEach((c, i) => {
-    const w = [1.75, 4.1][i];
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx, y: 2.85, w, h: 0.5, rectRadius: 0.25, fill: { color: i === 0 ? HEX.accent1 : '2A3360' }, line: { color: i === 0 ? HEX.accent1 : '3C4778' } });
-    txt(s, c, { x: cx, y: 2.85, w, h: 0.5, align: 'center', valign: 'middle', fontSize: 15, bold: i === 0, color: C.background1 });
+    const w = [1.9, 4.2, 5.0][i];
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: cx, y: 2.45, w, h: 0.5, rectRadius: 0.25, fill: { color: i === 0 ? HEX.accent1 : '2A3360' }, line: { color: i === 0 ? HEX.accent1 : '3C4778' } });
+    txt(s, c, { x: cx, y: 2.45, w, h: 0.5, align: 'center', valign: 'middle', fontSize: 15, bold: i === 0, color: C.background1 });
     cx += w + 0.25;
   });
   const team = [
@@ -142,7 +148,7 @@ pres.addSection({ title: 'Introduction' });
 
 // 2 · Problem
 {
-  const s = slideOf('LIGHT', 2, 'Introduction');
+  const s = slideOf('LIGHT', 3, 'Introduction');
   s.addText("Students can't see where their money goes", { placeholder: 'title' });
   txt(s, 'Money comes in from allowance and part-time work, and goes out on food, transport and fun — every day.', { x: 0.7, y: 1.35, w: 11.5, h: 0.5, fontSize: 18, color: C.text2 });
   const qs = [
@@ -161,7 +167,7 @@ pres.addSection({ title: 'Introduction' });
 
 // 3 · Solution
 {
-  const s = slideOf('LIGHT', 3, 'Introduction');
+  const s = slideOf('LIGHT', 4, 'Introduction');
   s.addText('One app: track it, plan it, improve it', { placeholder: 'title' });
   const f = [
     ['F1', 'Financial Tracker', 'Track it · Amzar', ['Income and expenses by category', 'Savings goals and debts', 'Monthly history and balance corrections'], HEX.accent1],
@@ -185,7 +191,7 @@ pres.addSection({ title: 'Introduction' });
 // 4 · Classes & inheritance
 pres.addSection({ title: 'How we used Java' });
 {
-  const s = slideOf('LIGHT', 4, 'How we used Java');
+  const s = slideOf('LIGHT', 5, 'How we used Java');
   s.addText('Java: classes and inheritance', { placeholder: 'title' });
   // layers
   txt(s, 'Three layers', { x: 0.7, y: 1.4, w: 5.5, h: 0.4, fontSize: 18, bold: true, color: C.accent6 });
@@ -226,7 +232,7 @@ pres.addSection({ title: 'How we used Java' });
 
 // 5 · Exceptions
 {
-  const s = slideOf('LIGHT', 5, 'How we used Java');
+  const s = slideOf('LIGHT', 6, 'How we used Java');
   s.addText('Java: exceptions', { placeholder: 'title' });
   card(s, 0.7, 1.45, 5.9, 5.2);
   txt(s, 'Custom exception family (Feature 2)', { x: 1.0, y: 1.65, w: 5.4, h: 0.4, fontSize: 18, bold: true, color: C.accent6 });
@@ -261,7 +267,7 @@ pres.addSection({ title: 'How we used Java' });
 
 // 6 · Arrays & file I/O
 {
-  const s = slideOf('LIGHT', 6, 'How we used Java');
+  const s = slideOf('LIGHT', 7, 'How we used Java');
   s.addText('Java: arrays and file I/O', { placeholder: 'title' });
   txt(s, 'Plain array + separate counter (no ArrayList)', { x: 0.7, y: 1.4, w: 6.2, h: 0.4, fontSize: 18, bold: true, color: C.accent6 });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.7, y: 1.95, w: 6.3, h: 3.75, rectRadius: 0.1, fill: { color: '1B2240' }, line: { color: '1B2240' } });
@@ -299,7 +305,7 @@ pres.addSection({ title: 'How we used Java' });
 
 // 7 · AI feature
 {
-  const s = slideOf('LIGHT', 7, 'How we used Java');
+  const s = slideOf('LIGHT', 8, 'How we used Java');
   s.addText('The AI feature: an advisor, not an accountant', { placeholder: 'title' });
   const nodes = [
     ['Your question', 'typed in the Advisor chat', HEX.accent6],
@@ -331,7 +337,7 @@ pres.addSection({ title: 'How we used Java' });
 // 8 · Real-world value
 pres.addSection({ title: 'Value' });
 {
-  const s = slideOf('LIGHT', 8, 'Value');
+  const s = slideOf('LIGHT', 9, 'Value');
   s.addText('Why it matters', { placeholder: 'title' });
   const rows = [
     ['One place for student money', 'Track spending, plan a budget and check financial health in one app.', HEX.accent1],
@@ -355,10 +361,10 @@ pres.addSection({ title: 'Value' });
     { x: 8.25, y: 4.8, w: 4.2, h: 1.4, fontSize: 15, paraSpaceAfter: 8 });
 }
 
-// 9 · Live demo. The first-time setup is done beforehand (it is in the demo data), so it is shown here as a real screenshot.
+// 10 · Live demo. The first-time setup is done beforehand (it is in the demo data), so it is shown here as a real screenshot.
 pres.addSection({ title: 'Live demo' });
 {
-  const s = slideOf('DARK', 9, 'Live demo', 'LIVE DEMO. Setup: Demo_Runbook.md. Nizar clicks; each feature owner says one line.');
+  const s = slideOf('DARK', 10, 'Live demo', 'LIVE DEMO. Setup: Demo_Runbook.md. Nizar clicks; each feature owner says one line.');
   s.addText('Live demo', { placeholder: 'title' });
   txt(s, 'The real app, running now · made-up demo data', { x: 4.1, y: 0.66, w: 8.5, h: 0.4, fontSize: 15, color: '9AA6D6', align: 'right' });
   txt(s, '0 · First-time setup (done before the demo)', { x: 0.7, y: 1.4, w: 6.4, h: 0.4, fontSize: 16, bold: true, color: 'C9D3FF' });
@@ -384,17 +390,17 @@ pres.addSection({ title: 'Live demo' });
   txt(s, 'If the AI is unavailable, the app says so and everything else keeps working.', { x: 7.5, y: 5.85, w: 5.1, h: 0.6, fontSize: 13, color: '9AA6D6' });
 }
 
-// 10 · Thank you / Questions
+// 11 · Thank you / Questions
 pres.addSection({ title: 'Close' });
 {
-  const s = slideOf('DARK', 10, 'Close', 'Q&A (5 minutes, not part of the 5-minute presentation). Use Q_and_A_Prep.md for who answers which question. Slides 11-16 are backup stills.');
+  const s = slideOf('DARK', 11, 'Close', 'Q&A (5 minutes, not part of the 5-minute presentation). Use Q_and_A_Prep.md for who answers which question. Slides 12-17 are backup stills.');
   s.addImage({ path: LOGO, x: 6.04, y: 1.2, w: 1.25, h: 1.3, altText: 'Penny Wise logo' });
   txt(s, 'Thank you', { x: 0.7, y: 2.75, w: 11.93, h: 1.0, fontSize: 54, bold: true, color: C.background1, align: 'center' });
   txt(s, 'Questions?', { x: 0.7, y: 3.75, w: 11.93, h: 0.6, fontSize: 28, color: 'C9D3FF', align: 'center' });
   txt(s, 'Khairul · Nizar · Fawwaz · Amzar — Team ERROR', { x: 0.7, y: 5.2, w: 11.93, h: 0.45, fontSize: 18, color: 'C9D3FF', align: 'center' });
 }
 
-// 11-16 · Backup screenshots
+// 12-17 · Backup screenshots
 pres.addSection({ title: 'Backup' });
 {
   const s = pres.addSlide({ masterName: 'LIGHT', sectionTitle: 'Backup' });

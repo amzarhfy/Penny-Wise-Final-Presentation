@@ -1,12 +1,12 @@
 # Penny Wise — Live Demo Runbook
 
-**On the day we do a live demo of the real app, after the slides.** The order is slides 1–8, then the live demo (slide 9, **1:13**), then Thank you (slide 10). Planned total: **4:15** of the 5:00.
+**On the day we do a live demo of the real app, after the slides.** The order is the event banner (slide 1), slides 2–9, then the live demo (slide 10, **1:13**), then Thank you (slide 11). Planned total: **4:18** of the 5:00.
 
 The demo is four steps on made-up data, with one short line from each feature owner while Nizar clicks:
 
 | # | Step | Who speaks | What it proves |
 |---|---|---|---|
-| 0 | **First-time setup**, shown as a screenshot on slide 9 | Nizar | The app's starting point (balance and savings). It's already done in the demo data, so no time is spent typing it live |
+| 0 | **First-time setup**, shown as a screenshot on slide 10 | Nizar | The app's starting point (balance and savings). It's already done in the demo data, so no time is spent typing it live |
 | 1 | Add a bubble tea, RM 8.50 | Amzar | F1: validated, saved to a text file, balance updates |
 | 2 | Budget page, then try a −50 limit | Fawwaz | F2 counts spending from F1 automatically; bad input is rejected (exception handling) |
 | 3 | Health check, then ask the AI Advisor | Khairul | F3: the score comes from Java, not the AI; the AI gives advice only |
@@ -26,7 +26,7 @@ Tested on the latest merged code (`mkhaifit08-eng/penny-wise`, `main` @ `5094e96
 Remove-Item -Recurse -Force "$env:USERPROFILE\PennyWise-demo" -ErrorAction SilentlyContinue; Copy-Item -Recurse ".\demo-data-seed" "$env:USERPROFILE\PennyWise-demo"
 ```
 
-The seed already contains the **first-time setup**, which is why the app opens on the Overview and not on the "Welcome to Penny Wise" screen. Slide 9 shows that screen as a real screenshot. What the seed contains (all fictional):
+The seed already contains the **first-time setup**, which is why the app opens on the Overview and not on the "Welcome to Penny Wise" screen. Slide 10 shows that screen as a real screenshot. What the seed contains (all fictional):
 
 | Item | Value |
 |---|---|
@@ -65,17 +65,17 @@ $env:SSBT_HOME = "$env:USERPROFILE\PennyWise-demo"; .\mvnw.cmd -q javafx:run
 
 ---
 
-## 2. Click by click (slide 9)
+## 2. Click by click (slide 10)
 
 | # | Who speaks | Nizar does | What should appear |
 |---|---|---|---|
-| 0 | Nizar | Points at the setup screenshot on slide 9, then Alt+Tabs to Penny Wise | Overview: balance RM 1,311.50, budget used 27% |
+| 0 | Nizar | Points at the setup screenshot on slide 10, then Alt+Tabs to Penny Wise | Overview: balance RM 1,311.50, budget used 27% |
 | 1 | Amzar | **Add transaction** (top right) → keep **Money out** → *What was it?* `Bubble tea` → *Amount* `8.50` → Category stays **Food & Beverages** → **Add transaction** | Balance drops by RM 8.50 (to **RM 1,303.00** from the clean seed); the new row appears in Recent transactions |
 | 2 | Fawwaz | Sidebar **Budget** → pencil ✏️ on the **Fun** row → type `-50` (the old value is already selected) → **Save limit** → **OK** | Food & drinks shows RM 61.00 spent. Error dialog: *"Please enter the limit as a number, e.g. 300.00."* Fun still shows RM 30.00 |
 | 3 | Khairul | Sidebar **Advisor** → **Check** → click the question box → Ctrl+V → **Ask**. Wait; don't click again | A score out of 100 (it was **92** on 16 Dec; read it off the screen). Then a real AI answer (about 10 s on 16 Dec), or the fallback: *"The AI advisor is unavailable right now — everything else in Penny Wise still works…"*. **No reply after about 10 s of waiting: carry on** |
-| 4 | Nizar | Alt+Tab back to the slide show → click to slide 10 | — |
+| 4 | Nizar | Alt+Tab back to the slide show → click to slide 11 | — |
 
-The exact lines are in `Presenter_Script_4_Members.md` and the slide 9 notes.
+The exact lines are in `Presenter_Script_4_Members.md` and the slide 10 notes.
 
 **Notes:**
 - The Ask request runs on the app's UI thread, so **the window freezes until the reply arrives** (timeouts: 10 s to connect, 30 s to read). That is normal. Don't click.
@@ -90,11 +90,11 @@ The exact lines are in `Presenter_Script_4_Members.md` and the slide 9 notes.
 | Problem | Do this |
 |---|---|
 | App won't start or freezes before the session | Redo 1a and 1c. If it still fails, use the backup video (below) instead of the live app. |
-| App freezes during the demo, for more than about 15 s | Don't troubleshoot in front of the judges. Say "Here is the same flow, recorded from our real app", Alt+Tab to the slide show, Esc, double-click `SSBT_Demo_Video.mp4`, and say the same lines. Or click to backup slides **11–16** (stills of the same flow). |
+| App freezes during the demo, for more than about 15 s | Don't troubleshoot in front of the judges. Say "Here is the same flow, recorded from our real app", Alt+Tab to the slide show, Esc, double-click `SSBT_Demo_Video.mp4`, and say the same lines. Or click to backup slides **12–17** (stills of the same flow). |
 | AI slow or no internet | Say "If the AI is unavailable, Penny Wise tells you and everything else keeps working." If the fallback appears, point at it: that is the `AIServiceException` path working. |
 | Overview doesn't show RM 1,311.50, or the setup screen appears (wrong data folder) | Close the app, redo 1a and 1c (set `SSBT_HOME`). |
-| Projector or laptop problem | Use `SSBT_Final_Presentation.pdf` from a USB stick on any machine. Slides 11–16 hold the stills. |
-| Running late when the demo starts (after 2:57) | Nizar skips the setup sentence and Alt+Tabs straight to the app. |
+| Projector or laptop problem | Use `SSBT_Final_Presentation.pdf` from a USB stick on any machine. Slides 12–17 hold the stills. |
+| Running late when the demo starts (after 3:00) | Nizar skips the setup sentence and Alt+Tabs straight to the app. |
 
 After every rehearsal, redo **1a** so the bubble tea from the last run is gone.
 

@@ -17,9 +17,9 @@ out.push('# Penny Wise — Presenter Script (4 members)');
 out.push('');
 out.push('Final round · Friday 18 December 2026 · **presentation + live demo ≤ 5:00**, then 5:00 judges\' Q&A (not counted here).');
 out.push('');
-out.push(`**Order: slides 1–8, then the live demo (slide 9), then Thank you (slide 10).** Planned total: **${fmt(total)}** (${fmt(300 - total)} spare, mostly for the AI reply). Spoken words alone take about ${fmt(Math.round(spoken125))} at a slow 125 words per minute.`);
+out.push(`**Order: slide 1 (event banner), slides 2–9, then the live demo (slide 10), then Thank you (slide 11).** Planned total: **${fmt(total)}** (${fmt(300 - total)} spare, mostly for the AI reply). Spoken words alone take about ${fmt(Math.round(spoken125))} at a slow 125 words per minute.`);
 out.push('');
-out.push(`**The live demo takes ${fmt(secsOf(demo))}:** Nizar points at the first-time setup screenshot on slide 9 (the setup is already done in the demo data), switches to the app, and clicks through four steps. Each feature owner says one short line. Setup: \`Demo_Runbook.md\`.`);
+out.push(`**The live demo takes ${fmt(secsOf(demo))}:** Nizar points at the first-time setup screenshot on slide 10 (the setup is already done in the demo data), switches to the app, and clicks through four steps. Each feature owner says one short line. Setup: \`Demo_Runbook.md\`.`);
 out.push('');
 out.push('Every fact below was checked against the latest merged code (`mkhaifit08-eng/penny-wise`, `main` @ `5094e96`). Do not add claims on the day without checking them.');
 out.push('');
@@ -44,7 +44,7 @@ for (const s of content) {
   out.push(`| ${s.slide} | ${s.title} | ${[...new Set(s.parts.map(p => p.speaker))].join(', ')} | ${fmt(secsOf(s))} | ${fmt(clock)} |`);
 }
 out.push('');
-out.push(`**Time checks:** leave slide 3 by **${endOf(3)}**; reach slide 8 by **${endOf(7)}**; the live demo starts at **${endOf(8)}**. If the AI hasn't answered after about 10 s of waiting, carry on.`);
+out.push(`**Time checks:** leave slide 4 by **${endOf(4)}**; reach slide 9 by **${endOf(8)}**; the live demo starts at **${endOf(9)}**. If the AI hasn't answered after about 10 s of waiting, carry on.`);
 out.push('');
 out.push('## Script');
 clock = 0;
@@ -63,7 +63,7 @@ for (const s of content) {
   clock += t;
 }
 out.push('');
-out.push('Stay on slide 10 for Q&A. Use `Q_and_A_Prep.md`: the named owner answers first, others add one sentence at most. Backup stills are slides 11–16.');
+out.push('Stay on slide 11 for Q&A. Use `Q_and_A_Prep.md`: the named owner answers first, others add one sentence at most. Backup stills are slides 12–17.');
 out.push('');
 out.push('## Rehearsal notes');
 out.push('');
