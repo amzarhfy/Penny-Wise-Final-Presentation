@@ -14,6 +14,7 @@ const ALT = {
   '03-budget.png': 'Penny Wise Budget screen: Food & drinks, Transport and Fun limits with progress bars',
   '04a-health-check.png': 'Financial health check card: 93 out of 100, Provisional',
   '04b-ai-fallback-message.png': 'Advisor chat fallback message: the AI advisor is unavailable right now, everything else still works',
+  '00-first-time-setup-crop.png': 'Penny Wise first-time setup screen: Welcome to Penny Wise, with empty fields for starting money, a savings goal, emergency and other savings',
   '05-advisor-ai-answer.png': 'Penny Wise Advisor screen: the question about cutting food spending for a laptop goal, the start of a real AI answer, and a health score of 92 out of 100',
 };
 const VIDEO = path.join(ROOT, 'SSBT_Demo_Video.mp4');
@@ -368,21 +369,28 @@ pres.addSection({ title: 'Demo (one option is hidden)' });
   const s = slideOf('DARK', 10, 'Demo (one option is hidden)', 'DEMO OPTION B: LIVE. Hide this slide if you play the recorded video (slide 9) instead. Setup: Demo_Runbook.md part B. Nizar drives; same speakers and steps as the video.');
   s.addText('Live demo', { placeholder: 'title' });
   txt(s, 'The real app, running now · made-up demo data', { x: 4.1, y: 0.66, w: 8.5, h: 0.4, fontSize: 15, color: '9AA6D6', align: 'right' });
+  // 0 · first-time setup: done before the demo, shown as a real screenshot so no time is spent on it live
+  txt(s, '0 · First-time setup (done before the demo)', { x: 0.7, y: 1.4, w: 6.4, h: 0.4, fontSize: 16, bold: true, color: 'C9D3FF' });
+  const iw = 6.4, ih = iw * 560 / 980;
+  s.addShape(pres.shapes.RECTANGLE, { x: 0.66, y: 1.86, w: iw + 0.08, h: ih + 0.08, fill: { color: '2A3360' }, line: { color: '3C4778', width: 0.75 } });
+  s.addImage({ path: SHOT('00-first-time-setup-crop.png'), x: 0.7, y: 1.9, w: iw, h: ih, altText: ALT['00-first-time-setup-crop.png'] });
+  txt(s, 'The real first screen of the app. We entered the demo starting point beforehand, so the live demo starts on the Overview.',
+    { x: 0.7, y: 1.95 + ih + 0.12, w: iw, h: 0.6, fontSize: 13, color: '9AA6D6' });
   const steps = [
-    ['1', 'Add a spending', 'Bubble tea, RM 8.50: saved to a text file, balance updates', 'Amzar', HEX.accent3],
-    ['2', 'Budget counts it', 'Food & drinks goes up; a negative limit is rejected', 'Fawwaz', HEX.accent2],
-    ['3', 'Health check + AI', 'Score calculated in Java; the AI Advisor gives advice only', 'Khairul', HEX.accent1],
+    ['1', 'Add a spending', 'Bubble tea, RM 8.50 · balance updates', 'Amzar', HEX.accent3],
+    ['2', 'Budget counts it', 'Food & drinks goes up · −50 limit rejected', 'Fawwaz', HEX.accent2],
+    ['3', 'Health check + AI', 'Score from Java · AI gives advice only', 'Khairul', HEX.accent1],
     ['4', 'Saved for next time', 'Everything is in local .txt files', 'Nizar', HEX.accent5],
   ];
   steps.forEach(([n, h, d, who, col], k) => {
-    const x = 0.7 + k * 3.03, y = 1.75;
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w: 2.8, h: 4.2, rectRadius: 0.12, fill: { color: '252D55' }, line: { color: '3C4778', width: 0.75 } });
-    badge(s, x + 0.3, y + 0.35, 0.75, n, col, 22);
-    txt(s, h, { x: x + 0.3, y: y + 1.35, w: 2.3, h: 0.9, fontSize: 22, bold: true, color: C.background1 });
-    txt(s, d, { x: x + 0.3, y: y + 2.3, w: 2.3, h: 1.2, fontSize: 14, color: 'C9D3FF' });
-    txt(s, who, { x: x + 0.3, y: y + 3.6, w: 2.3, h: 0.35, fontSize: 13, color: '9AA6D6', italic: true });
+    const x = 7.5, y = 1.9 + k * 0.97, w = 5.1;
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 0.85, rectRadius: 0.1, fill: { color: '252D55' }, line: { color: '3C4778', width: 0.75 } });
+    badge(s, x + 0.2, y + 0.17, 0.5, n, col, 16);
+    txt(s, h, { x: x + 0.9, y: y + 0.1, w: 2.9, h: 0.38, fontSize: 17, bold: true, color: C.background1 });
+    txt(s, who, { x: x + 3.8, y: y + 0.12, w: 1.1, h: 0.35, fontSize: 12, color: '9AA6D6', italic: true, align: 'right' });
+    txt(s, d, { x: x + 0.9, y: y + 0.48, w: 4.05, h: 0.32, fontSize: 13, color: 'C9D3FF' });
   });
-  txt(s, 'If the app or the AI is unavailable, the app says so and everything else keeps working.', { x: 0.7, y: 6.3, w: 11.9, h: 0.4, fontSize: 14, color: '9AA6D6', align: 'center' });
+  txt(s, 'If the AI is unavailable, the app says so and everything else keeps working.', { x: 7.5, y: 5.85, w: 5.1, h: 0.6, fontSize: 13, color: '9AA6D6' });
 }
 
 // 11 · Thank you / Questions

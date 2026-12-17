@@ -60,6 +60,8 @@ The video is embedded inside the PPTX (about 4 MB), so the PPTX works on its own
 
 Used when we choose the live option. Also used if we played the video and the judges then ask to see it live (in Q&A time). Budget: **1:47**, including the AI wait. The exact lines and cues are in `Presenter_Script_4_Members.md` (slide 10) and the slide 10 notes.
 
+**No setup screen in the live demo.** A brand-new data folder opens on the first-time setup screen ("Welcome to Penny Wise"). The demo seed already contains that setup (RM 800 starting money, "New laptop" goal of RM 1,500 with RM 200 saved), so the app opens straight on the Overview. Slide 10 shows a real screenshot of the setup screen, and Nizar mentions it in one sentence before switching to the app. If the app opens on the setup screen on the day, the wrong data folder was used: redo B1 and B3.
+
 On the day: hide slide **9** (see "Choosing the option" above). Set up part A too, so the video is ready if the live demo fails.
 
 ### B1–B5. Setup (before the session starts, so the app is already open)

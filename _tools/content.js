@@ -64,10 +64,11 @@ module.exports = [
   ]},
   // OPTION B · slide 10: the real app, live. Nizar drives; same speakers and steps as the video.
   // No close-and-reopen live (the app takes ~20 s to start); Nizar states that the data is saved instead.
+  // No first-time setup live either: it is done beforehand (Runbook B1 seed), and slide 10 shows a screenshot of that screen.
   // secs include the clicking and the AI wait (about 10 s on 16 Dec 2026), which Khairul talks over.
   { slide: 10, title: 'Demo · option B: live', demo: true, mode: 'live', parts: [
-    { speaker: 'Nizar', secs: 10, cue: 'Slide 10 on screen. Nizar Alt+Tabs to Penny Wise (already open on the Overview, demo data).',
-      say: "This is the real app, running live on made-up data. The Overview shows the balance, money in and out, and budget used. Amzar?",
+    { speaker: 'Nizar', secs: 14, cue: 'Slide 10 on screen: point at the setup screenshot. Then Alt+Tab to Penny Wise (already open on the Overview, demo data).',
+      say: "New users start on this setup screen: a starting balance and any savings. We did it beforehand. Now the real app, live: balance, money in and out, and budget used. Amzar?",
       handoff: 'Amzar' },
     { speaker: 'Amzar', secs: 18, cue: 'Nizar: Add transaction → Money out → Bubble tea, 8.50, Food & Beverages → Add transaction. The balance drops by RM 8.50.',
       say: "We record a bubble tea, eight ringgit fifty. TransactionService checks it and saves it to a text file, and the balance drops straight away. Fawwaz?",
@@ -75,8 +76,8 @@ module.exports = [
     { speaker: 'Fawwaz', secs: 28, cue: 'Nizar: Budget → point at Food & drinks → pencil on Fun → type -50 → Save limit → error dialog → OK. Fun stays RM 30.00.',
       say: "Nobody typed that spending in twice. The Budget Planner counts it from Amzar's transaction, so Food and drinks has gone up by eight fifty. Now a negative limit for Fun: it's rejected with a clear message, and the limit stays at thirty. Khairul?",
       handoff: 'Khairul' },
-    { speaker: 'Khairul', secs: 42, cue: 'Nizar: Advisor → Check → click the question box → Ctrl+V → Ask, then wait without clicking (the window freezes until the reply). No reply after about 15 s of waiting: carry on.',
-      say: "One click on Check gives a health score out of a hundred. Java calculates it from our spending and budget, not the AI. Now we ask the Advisor how to cut food spending for a laptop. The question goes to the ILMU AI service, so it takes a few seconds. The reply is advice only: the AI never changes our records, and if it is unavailable, the app says so and everything else keeps working.",
+    { speaker: 'Khairul', secs: 38, cue: 'Nizar: Advisor → Check → click the question box → Ctrl+V → Ask, then wait without clicking (the window freezes until the reply). No reply after about 15 s of waiting: carry on.',
+      say: "One click on Check gives a health score out of a hundred. Java calculates it from our spending and budget, not the AI. Now we ask the Advisor how to cut food spending for a laptop. The question goes to the ILMU AI service, so it takes a few seconds. The reply is advice only: the AI never changes our records.",
       handoff: 'Nizar' },
     { speaker: 'Nizar', secs: 9, cue: 'Nizar Alt+Tabs back to the slide show and clicks to slide 11.',
       say: "Everything we just entered is already saved in text files, so it is still there the next time the app opens." },

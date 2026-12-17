@@ -15,7 +15,7 @@ Final round: **Friday 18 December 2026**. Presentation + demo **≤ 5:00** (plan
 | `Demo_Runbook.md` | Choosing the option · A: the video and its timeline · B: the live demo (setup, demo data, clicks) · C: recovery plan · D: how the video was made |
 | `Q_and_A_Prep.md` | 29 likely judge questions with code-accurate answers, each assigned to a member (including questions about the video) |
 | `demo-data-seed/` | Made-up demo data (no real records, no API key). Copy it before each run, as the runbook says |
-| `screenshots/` | Real screenshots of the latest build running on the demo data, the video's poster frame and a still of the real AI answer |
+| `screenshots/` | Real screenshots of the latest build running on the demo data, the first-time setup screen (shown on slide 10, so the live demo skips setup), the video's poster frame and a still of the real AI answer |
 | `_tools/` | Scripts that rebuild everything (see below) |
 | `_work/` | Read-only clone of `main` used for checking and testing, test log, slide renders, the raw video takes and frames. **About 0.6 GB**: delete after the final if you need the space |
 

@@ -19,8 +19,8 @@ Every fact below was checked against the latest merged code (`mkhaifit08-eng/pen
 
 | Member | Speaks on | Speaking time (video / live) | Code point they own |
 |---|---|---|---|
-| **Khairul** | Opening, problem, demo step 3 (health check + Advisor), closing line | 1:13 / 1:22 | Health score is calculated in Java by Feature 3 (`AdvisoryFacade` → `FinancialAssessmentEngine`); the AI only explains |
-| **Nizar** | Solution, classes & inheritance, demo intro/outro. **Holds the clicker**; starts the video, or drives the laptop in the live option | 1:13 / 1:11 | Three layers; `Category` (abstract) → `StandardCategory` / `CustomCategory` overriding `isActive()` |
+| **Khairul** | Opening, problem, demo step 3 (health check + Advisor), closing line | 1:13 / 1:18 | Health score is calculated in Java by Feature 3 (`AdvisoryFacade` → `FinancialAssessmentEngine`); the AI only explains |
+| **Nizar** | Solution, classes & inheritance, demo intro/outro. **Holds the clicker**; starts the video, or drives the laptop in the live option | 1:13 / 1:15 | Three layers; `Category` (abstract) → `StandardCategory` / `CustomCategory` overriding `isActive()` |
 | **Fawwaz** | Exceptions, real-world value, demo step 2 (Budget) | 1:07 / 1:09 | `BudgetPlannerException` + 9 subclasses; `ValidationException` in `BudgetPlannerService` |
 | **Amzar** | Arrays & file I/O, AI feature, demo step 1 (transaction) | 1:03 / 1:07 | `TransactionStore` array + counter; `TransactionFileStore` temp file + `ATOMIC_MOVE`; `AIHelper` + `AIServiceException` |
 
@@ -153,10 +153,10 @@ Every fact below was checked against the latest merged code (`mkhaifit08-eng/pen
 
 ### Slide 10 · Demo · option B: live — 1:47 (2:57 → 4:44)
 
-**Nizar** · 10s
-> 🎬 *DEMO CUE:* Slide 10 on screen. Nizar Alt+Tabs to Penny Wise (already open on the Overview, demo data).
+**Nizar** · 14s
+> 🎬 *DEMO CUE:* Slide 10 on screen: point at the setup screenshot. Then Alt+Tab to Penny Wise (already open on the Overview, demo data).
 
-"This is the real app, running live on made-up data. The Overview shows the balance, money in and out, and budget used. Amzar?"
+"New users start on this setup screen: a starting balance and any savings. We did it beforehand. Now the real app, live: balance, money in and out, and budget used. Amzar?"
 
 ➡️ *Handoff to Amzar.*
 
@@ -174,10 +174,10 @@ Every fact below was checked against the latest merged code (`mkhaifit08-eng/pen
 
 ➡️ *Handoff to Khairul.*
 
-**Khairul** · 42s
+**Khairul** · 38s
 > 🎬 *DEMO CUE:* Nizar: Advisor → Check → click the question box → Ctrl+V → Ask, then wait without clicking (the window freezes until the reply). No reply after about 15 s of waiting: carry on.
 
-"One click on Check gives a health score out of a hundred. Java calculates it from our spending and budget, not the AI. Now we ask the Advisor how to cut food spending for a laptop. The question goes to the ILMU AI service, so it takes a few seconds. The reply is advice only: the AI never changes our records, and if it is unavailable, the app says so and everything else keeps working."
+"One click on Check gives a health score out of a hundred. Java calculates it from our spending and budget, not the AI. Now we ask the Advisor how to cut food spending for a laptop. The question goes to the ILMU AI service, so it takes a few seconds. The reply is advice only: the AI never changes our records."
 
 ➡️ *Handoff to Nizar.*
 
