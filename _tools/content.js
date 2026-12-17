@@ -1,7 +1,7 @@
 // Single source for the spoken script: used for the PPTX speaker notes, Presenter_Script_4_Members.md
 // and the timing check. Every claim here was checked against mkhaifit08-eng/penny-wise main @ 5094e96.
 // cue = what happens on screen (not spoken). say = exact narration. secs = time budget for that part.
-// Order: slide 1 (event banner), slides 2-9, then the live demo (slide 10, which also shows the first-time setup screen), then Thank you.
+// Order: slide 1 (event banner), slides 2-9, then the live demo from zero (slide 10), then Thank you.
 
 module.exports = [
   { slide: 1, title: 'Opening: event banner', parts: [
@@ -45,24 +45,22 @@ module.exports = [
       say: "Why it matters: students get one place to track, plan and improve their money, with data kept on their own computer. It supports SDG 4 and SDG 12, and all 1,128 automated tests pass. Now let's see it running. Nizar?",
       handoff: 'Nizar' },
   ]},
-  // Slide 10 · LIVE DEMO of the real app on made-up demo data. Nizar clicks; each feature owner says one line.
-  // The first-time setup is NOT done live: the demo data already contains it, and slide 10 shows a real screenshot of it.
-  // No close-and-reopen live either (the app takes ~20 s to start); Nizar states that the data is saved instead.
-  // secs include the clicking and the AI wait (about 10 s on 16 Dec 2026), which Khairul talks over.
+  // Slide 10 · LIVE DEMO of the real app, starting from ZERO (empty data folder: only the AI key is in it).
+  // Checked in the app on 17 Dec 2026: setup RM 500 → +600 allowance, −8.50 bubble tea → balance RM 1,091.50;
+  // −50 limit rejected; Food RM 200 counts RM 8.50; health check 99/100 Provisional. The allowance is needed:
+  // without income this month the Spending score has no data and Java produces no overall score.
+  // ONE presenter: Nizar clicks and speaks for the whole demo; the others stand by.
+  // No close-and-reopen live (the app takes ~20 s to start); Nizar states that the data is saved instead.
   { slide: 10, title: 'Live demo', demo: true, parts: [
-    { speaker: 'Nizar', secs: 10, cue: 'Slide 10: point at the setup screenshot. Then Alt+Tab to Penny Wise (already open on the Overview, demo data).',
-      say: "Penny Wise starts with this one-minute setup: a starting balance and any savings. We did it beforehand, so here is the app.",
-      handoff: 'Amzar' },
-    { speaker: 'Amzar', secs: 12, cue: 'Nizar: Add transaction → Bubble tea, 8.50 (Food & Beverages) → Add transaction. The balance drops by RM 8.50.',
-      say: "I add a bubble tea, eight fifty. It's saved to a text file, and the balance drops.",
-      handoff: 'Fawwaz' },
-    { speaker: 'Fawwaz', secs: 16, cue: 'Nizar: Budget (Food & drinks has gone up) → pencil on Fun → type -50 → Save limit → error dialog → OK.',
-      say: "The budget counts it automatically: Food and drinks went up by eight fifty. A negative limit is rejected with a clear message, and nothing is saved.",
-      handoff: 'Khairul' },
-    { speaker: 'Khairul', secs: 30, cue: 'Nizar: Advisor → Check → click the question box → Ctrl+V → Ask, then wait without clicking. No reply after about 10 s of waiting: carry on.',
-      say: "Java calculates the health score, not the AI. Now we ask the Advisor; the question goes to the ILMU AI service. Its reply is advice only and never changes our records. If the AI is down, the app says so and everything else still works.",
-      handoff: 'Nizar' },
-    { speaker: 'Nizar', secs: 5, cue: 'Nizar Alt+Tabs back to the slide show and clicks to slide 11.',
+    { speaker: 'Nizar', secs: 15, cue: 'Slide 10, then Alt+Tab to Penny Wise (open on the Welcome setup screen). Money you can spend right now: 500 → Start using Penny Wise.',
+      say: "We start from zero, like a new user. The setup asks how much money you have right now. I enter five hundred ringgit and start.", },
+    { speaker: 'Nizar', secs: 20, cue: 'Add transaction → Money in → Allowance, 600 → Add. Add transaction → (Money out) Bubble tea, 8.50 → Add. Balance RM 1,091.50.',
+      say: "My allowance comes in, six hundred. Then I buy a bubble tea, eight fifty. Each one is checked, saved to a text file, and the balance updates.", },
+    { speaker: 'Nizar', secs: 25, cue: 'Budget → Create December 2026 budget → Add your first category → Food, -50 → Add category → error → OK. Add your first category → Food, 200 → Add category.',
+      say: "Now the budget. If I type a negative limit, it's rejected with a clear message and nothing is saved. With two hundred for food, it already counts the bubble tea automatically.", },
+    { speaker: 'Nizar', secs: 30, cue: 'Advisor → Check → click the question box → Ctrl+V → Ask, then wait without clicking. No reply after about 10 s of waiting: carry on.',
+      say: "Java calculates the health score from these records, not the AI. Now we ask the Advisor; the question goes to the ILMU AI service. Its reply is advice only and never changes our records. If the AI is down, the app says so and everything else still works.", },
+    { speaker: 'Nizar', secs: 5, cue: 'Alt+Tab back to the slide show and click to slide 11.',
       say: "It's all saved in text files for next time." },
   ]},
   { slide: 11, title: 'Thank you', parts: [

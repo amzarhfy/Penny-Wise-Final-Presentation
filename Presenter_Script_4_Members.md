@@ -2,9 +2,9 @@
 
 Final round · Friday 18 December 2026 · **presentation + live demo ≤ 5:00**, then 5:00 judges' Q&A (not counted here).
 
-**Order: slide 1 (event banner), slides 2–9, then the live demo (slide 10), then Thank you (slide 11).** Planned total: **4:18** (0:42 spare, mostly for the AI reply). Spoken words alone take about 3:55 at a slow 125 words per minute.
+**Order: slide 1 (event banner), slides 2–9, then the live demo (slide 10), then Thank you (slide 11).** Planned total: **4:40** (0:20 spare, mostly for the AI reply). Spoken words alone take about 4:05 at a slow 125 words per minute.
 
-**The live demo takes 1:13:** Nizar points at the first-time setup screenshot on slide 10 (the setup is already done in the demo data), switches to the app, and clicks through four steps. Each feature owner says one short line. Setup: `Demo_Runbook.md`.
+**The live demo takes 1:35:** It starts **from zero**: Nizar switches to the app, which opens on the first-time setup screen, fills it in live, and clicks through four steps. **Nizar presents the whole demo alone**, clicking and speaking. Setup: `Demo_Runbook.md`.
 
 Every fact below was checked against the latest merged code (`mkhaifit08-eng/penny-wise`, `main` @ `5094e96`). Do not add claims on the day without checking them.
 
@@ -12,12 +12,12 @@ Every fact below was checked against the latest merged code (`mkhaifit08-eng/pen
 
 | Member | Speaks on | Speaking time | Code point they own |
 |---|---|---|---|
-| **Khairul** | Opening, problem, demo step 3 (health check + Advisor), closing line | 1:13 | Health score is calculated in Java by Feature 3 (`AdvisoryFacade` → `FinancialAssessmentEngine`); the AI only explains |
-| **Nizar** | Solution, classes & inheritance, demo setup and last line. **Holds the clicker and drives the laptop in the demo** | 1:07 | Three layers; `Category` (abstract) → `StandardCategory` / `CustomCategory` overriding `isActive()` |
-| **Fawwaz** | Exceptions, real-world value, demo step 2 (Budget) | 0:57 | `BudgetPlannerException` + 9 subclasses; `ValidationException` in `BudgetPlannerService` |
-| **Amzar** | Arrays & file I/O, AI feature, demo step 1 (transaction) | 1:01 | `TransactionStore` array + counter; `TransactionFileStore` temp file + `ATOMIC_MOVE`; `AIHelper` + `AIServiceException` |
+| **Khairul** | Opening, problem, closing line | 0:43 | Health score is calculated in Java by Feature 3 (`AdvisoryFacade` → `FinancialAssessmentEngine`); the AI only explains |
+| **Nizar** | Solution, classes & inheritance, **the whole live demo** (clicks and speaks). Holds the clicker | 2:27 | Three layers; `Category` (abstract) → `StandardCategory` / `CustomCategory` overriding `isActive()` |
+| **Fawwaz** | Exceptions, real-world value | 0:41 | `BudgetPlannerException` + 9 subclasses; `ValidationException` in `BudgetPlannerService` |
+| **Amzar** | Arrays & file I/O, AI feature | 0:49 | `TransactionStore` array + counter; `TransactionFileStore` temp file + `ATOMIC_MOVE`; `AIHelper` + `AIServiceException` |
 
-**Demo roles:** Nizar clicks; the owner of each step says their line while Nizar clicks. Speak to the judges, not the screen.
+**Demo:** Nizar alone presents it, clicking and speaking; the others stand by and stay quiet. Say each line while clicking, to the judges, not the screen. Keep the five numbered lines short: there is only 0:20 spare.
 
 ## Timing at a glance
 
@@ -32,8 +32,8 @@ Every fact below was checked against the latest merged code (`mkhaifit08-eng/pen
 | 7 | Java: arrays and file I/O | Amzar | 0:22 | 2:14 |
 | 8 | The AI feature | Amzar | 0:27 | 2:41 |
 | 9 | Real-world value | Fawwaz | 0:19 | 3:00 |
-| 10 | Live demo | Nizar, Amzar, Fawwaz, Khairul | 1:13 | 4:13 |
-| 11 | Thank you | Khairul | 0:05 | 4:18 |
+| 10 | Live demo | Nizar | 1:35 | 4:35 |
+| 11 | Thank you | Khairul | 0:05 | 4:40 |
 
 **Time checks:** leave slide 4 by **1:00**; reach slide 9 by **2:41**; the live demo starts at **3:00**. If the AI hasn't answered after about 10 s of waiting, carry on.
 
@@ -112,42 +112,34 @@ Every fact below was checked against the latest merged code (`mkhaifit08-eng/pen
 
 ➡️ *Handoff to Nizar.*
 
-### Slide 10 · Live demo — 1:13 (3:00 → 4:13)
+### Slide 10 · Live demo — 1:35 (3:00 → 4:35)
 
-**Nizar** · 10s
-> 🎬 *DEMO CUE:* Slide 10: point at the setup screenshot. Then Alt+Tab to Penny Wise (already open on the Overview, demo data).
+**Nizar** · 15s
+> 🎬 *DEMO CUE:* Slide 10, then Alt+Tab to Penny Wise (open on the Welcome setup screen). Money you can spend right now: 500 → Start using Penny Wise.
 
-"Penny Wise starts with this one-minute setup: a starting balance and any savings. We did it beforehand, so here is the app."
+"We start from zero, like a new user. The setup asks how much money you have right now. I enter five hundred ringgit and start."
 
-➡️ *Handoff to Amzar.*
+**Nizar** · 20s
+> 🎬 *DEMO CUE:* Add transaction → Money in → Allowance, 600 → Add. Add transaction → (Money out) Bubble tea, 8.50 → Add. Balance RM 1,091.50.
 
-**Amzar** · 12s
-> 🎬 *DEMO CUE:* Nizar: Add transaction → Bubble tea, 8.50 (Food & Beverages) → Add transaction. The balance drops by RM 8.50.
+"My allowance comes in, six hundred. Then I buy a bubble tea, eight fifty. Each one is checked, saved to a text file, and the balance updates."
 
-"I add a bubble tea, eight fifty. It's saved to a text file, and the balance drops."
+**Nizar** · 25s
+> 🎬 *DEMO CUE:* Budget → Create December 2026 budget → Add your first category → Food, -50 → Add category → error → OK. Add your first category → Food, 200 → Add category.
 
-➡️ *Handoff to Fawwaz.*
+"Now the budget. If I type a negative limit, it's rejected with a clear message and nothing is saved. With two hundred for food, it already counts the bubble tea automatically."
 
-**Fawwaz** · 16s
-> 🎬 *DEMO CUE:* Nizar: Budget (Food & drinks has gone up) → pencil on Fun → type -50 → Save limit → error dialog → OK.
+**Nizar** · 30s
+> 🎬 *DEMO CUE:* Advisor → Check → click the question box → Ctrl+V → Ask, then wait without clicking. No reply after about 10 s of waiting: carry on.
 
-"The budget counts it automatically: Food and drinks went up by eight fifty. A negative limit is rejected with a clear message, and nothing is saved."
-
-➡️ *Handoff to Khairul.*
-
-**Khairul** · 30s
-> 🎬 *DEMO CUE:* Nizar: Advisor → Check → click the question box → Ctrl+V → Ask, then wait without clicking. No reply after about 10 s of waiting: carry on.
-
-"Java calculates the health score, not the AI. Now we ask the Advisor; the question goes to the ILMU AI service. Its reply is advice only and never changes our records. If the AI is down, the app says so and everything else still works."
-
-➡️ *Handoff to Nizar.*
+"Java calculates the health score from these records, not the AI. Now we ask the Advisor; the question goes to the ILMU AI service. Its reply is advice only and never changes our records. If the AI is down, the app says so and everything else still works."
 
 **Nizar** · 5s
-> 🎬 *DEMO CUE:* Nizar Alt+Tabs back to the slide show and clicks to slide 11.
+> 🎬 *DEMO CUE:* Alt+Tab back to the slide show and click to slide 11.
 
 "It's all saved in text files for next time."
 
-### Slide 11 · Thank you — 0:05 (4:13 → 4:18)
+### Slide 11 · Thank you — 0:05 (4:35 → 4:40)
 
 **Khairul** · 5s
 > 🎬 *Cue:* Slide 11 (Thank you / Questions).
@@ -158,7 +150,7 @@ Stay on slide 11 for Q&A. Use `Q_and_A_Prep.md`: the named owner answers first, 
 
 ## Rehearsal notes
 
-- Rehearse the whole thing at least twice on the demo laptop, with a stopwatch, the real AI key and internet. After each run, reset the demo data (`Demo_Runbook.md` step 1) so the bubble tea is gone.
+- Rehearse the whole thing at least twice on the demo laptop, with a stopwatch, the real AI key and internet. After each run, reset to zero (`Demo_Runbook.md` steps 1a–1c) so the setup screen appears again.
 - The demo lines have no numbers to remember. Read any number off the screen: they depend on the data and the date.
 - Paste the prepared Advisor question from `Demo_Runbook.md`. Do **not** use the app's starter chip "How do I start saving for a laptop?": in testing it was asked for more detail instead of being answered.
 - Never show `config.txt`, the real `%LOCALAPPDATA%\PennyWise` data, or any other window during the demo.

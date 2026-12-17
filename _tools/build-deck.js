@@ -361,30 +361,30 @@ pres.addSection({ title: 'Value' });
     { x: 8.25, y: 4.8, w: 4.2, h: 1.4, fontSize: 15, paraSpaceAfter: 8 });
 }
 
-// 10 · Live demo. The first-time setup is done beforehand (it is in the demo data), so it is shown here as a real screenshot.
+// 10 · Live demo from zero: the app starts on the first-time setup screen (shown here as a real screenshot).
 pres.addSection({ title: 'Live demo' });
 {
-  const s = slideOf('DARK', 10, 'Live demo', 'LIVE DEMO. Setup: Demo_Runbook.md. Nizar clicks; each feature owner says one line.');
+  const s = slideOf('DARK', 10, 'Live demo', 'LIVE DEMO FROM ZERO. Setup: Demo_Runbook.md. Nizar presents it alone: clicks and speaks.');
   s.addText('Live demo', { placeholder: 'title' });
-  txt(s, 'The real app, running now · made-up demo data', { x: 4.1, y: 0.66, w: 8.5, h: 0.4, fontSize: 15, color: '9AA6D6', align: 'right' });
-  txt(s, '0 · First-time setup (done before the demo)', { x: 0.7, y: 1.4, w: 6.4, h: 0.4, fontSize: 16, bold: true, color: 'C9D3FF' });
+  txt(s, 'The real app, running now · starting from zero · presented by Nizar', { x: 4.1, y: 0.66, w: 8.5, h: 0.4, fontSize: 15, color: '9AA6D6', align: 'right' });
+  txt(s, '0 · First-time setup · RM 500 to start', { x: 0.7, y: 1.4, w: 6.4, h: 0.4, fontSize: 16, bold: true, color: 'C9D3FF' });
   const iw = 6.4, ih = iw * 560 / 980;
   s.addShape(pres.shapes.RECTANGLE, { x: 0.66, y: 1.86, w: iw + 0.08, h: ih + 0.08, fill: { color: '2A3360' }, line: { color: '3C4778', width: 0.75 } });
   s.addImage({ path: SHOT('00-first-time-setup-crop.png'), x: 0.7, y: 1.9, w: iw, h: ih, altText: ALT['00-first-time-setup-crop.png'] });
-  txt(s, 'The real first screen of Penny Wise: starting balance and savings. Our demo data already has it filled in.',
+  txt(s, 'The real first screen of Penny Wise. We start with no data and fill it in live.',
     { x: 0.7, y: 1.95 + ih + 0.12, w: iw, h: 0.6, fontSize: 13, color: '9AA6D6' });
   const steps = [
-    ['1', 'Add a spending', 'Bubble tea, RM 8.50 · saved, balance updates', 'Amzar', HEX.accent3],
-    ['2', 'Budget counts it', 'Food & drinks goes up · −50 limit rejected', 'Fawwaz', HEX.accent2],
-    ['3', 'Health check + AI', 'Score from Java · AI gives advice only', 'Khairul', HEX.accent1],
-    ['4', 'Saved for next time', 'Everything is in local .txt files', 'Nizar', HEX.accent5],
+    ['1', 'Money in and out', 'Allowance RM 600 · bubble tea RM 8.50', '', HEX.accent3],
+    ['2', 'Budget', '−50 limit rejected · Food RM 200 counts the tea', '', HEX.accent2],
+    ['3', 'Health check + AI', 'Score from Java · AI gives advice only', '', HEX.accent1],
+    ['4', 'Saved for next time', 'Everything is in local .txt files', '', HEX.accent5],
   ];
   steps.forEach(([n, h, d, who, col], k) => {
     const x = 7.5, y = 1.9 + k * 0.97, w = 5.1;
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h: 0.85, rectRadius: 0.1, fill: { color: '252D55' }, line: { color: '3C4778', width: 0.75 } });
     badge(s, x + 0.2, y + 0.17, 0.5, n, col, 16);
     txt(s, h, { x: x + 0.9, y: y + 0.1, w: 2.9, h: 0.38, fontSize: 17, bold: true, color: C.background1 });
-    txt(s, who, { x: x + 3.8, y: y + 0.12, w: 1.1, h: 0.35, fontSize: 12, color: '9AA6D6', italic: true, align: 'right' });
+    if (who) txt(s, who, { x: x + 3.8, y: y + 0.12, w: 1.1, h: 0.35, fontSize: 12, color: '9AA6D6', italic: true, align: 'right' });
     txt(s, d, { x: x + 0.9, y: y + 0.48, w: 4.05, h: 0.32, fontSize: 13, color: 'C9D3FF' });
   });
   txt(s, 'If the AI is unavailable, the app says so and everything else keeps working.', { x: 7.5, y: 5.85, w: 5.1, h: 0.6, fontSize: 13, color: '9AA6D6' });

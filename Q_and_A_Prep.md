@@ -97,8 +97,8 @@ The Advisor shows the AI's reply as plain text, so the Markdown formatting symbo
 
 ## The demo
 
-**27. Why didn't you show the first-time setup live?** — *Nizar*
-It takes about a minute of typing, so we did it before the session and showed the real setup screen on the demo slide. It asks for the money you can spend now and any savings, and saves them as your opening balance, not as income. Our demo data starts from RM 800 and a "New laptop" goal.
+**27. Why did you add an allowance before the bubble tea?** — *Khairul* (Nizar for the setup)
+The health score's Spending part compares what you spend with what came in this month. The setup amount is saved as an opening balance, not as income, so with no income Java has too little evidence: it scores fewer than two areas and shows no overall score rather than guess. With the allowance, it scores Spending and Budget and gives a Provisional score (99 when we tested from zero on 17 Dec). Savings and Debt need more history.
 
 **28. Why didn't you restart the app to show the data is saved?** — *Nizar* (Amzar for file I/O)
 Starting the app takes about 20 seconds, which we didn't want to spend in a 5-minute slot. We tested it: after closing and reopening, the bubble tea and the new balance are still there, loaded from the text files. We can restart it now if you'd like to see it.
@@ -125,6 +125,6 @@ Yes. `build-exe.cmd` builds a portable `PennyWise.exe` with its own Java runtime
 
 - Don't say the AI is personalised to the user's own transactions (see Q18).
 - Don't present Quick-Add, refunds, subscriptions or PayLater as GUI features (see Q16).
-- Don't quote the health score as a fixed number: it depends on the data and the date (it was 92 on 16 Dec).
+- Don't quote the health score as a fixed number: it depends on the data and the date (it was 99 from zero on 17 Dec).
 - Don't claim the restart was shown live: say the data is saved in text files, and offer to restart (Q28).
 - Don't mention test numbers other than 1,128 / 0 failures, and say they come from 16 Dec 2026.
